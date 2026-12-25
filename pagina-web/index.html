@@ -6,6 +6,7 @@
 <title>WellNen: suplementos y cuidado del cabello con pago contra entrega</title>
 <meta name="description" content="Suplementos, kit cubre canas en 4 tonos y shampoo D'Capilar. Envío gratis a toda Colombia y pago contra entrega. Pide por WhatsApp." />
 <meta name="theme-color" content="#1F3D2E" />
+<link rel="canonical" href="https://wellnen.vercel.app/" />
 
 <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, Instagram) -->
 <meta property="og:type" content="website" />
@@ -25,16 +26,10 @@
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
 
 <link rel="preload" as="image" href="assets/brand/wellnen-sello.webp" fetchpriority="high" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/jakarta.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/montserrat.woff2" crossorigin />
 
 <link rel="stylesheet" href="styles.css" />
-<script>
-  document.documentElement.classList.add("js");
-  /* Red de seguridad: si algo falla, a los 5 s se muestra todo igual. */
-  setTimeout(function(){ document.documentElement.classList.add("is-loaded"); }, 5000);
-</script>
 </head>
 <body>
 <a class="skip" href="#inicio">Ir al contenido</a>
@@ -44,26 +39,7 @@
   <img class="loader__logo" id="loaderLogo" src="assets/brand/wellnen-sello.webp" alt="" width="220" height="220" fetchpriority="high" decoding="sync" />
   <span class="loader__line"><i></i></span>
 </div>
-<script>
-(function(){
-  var d = document, h = d.documentElement, L = d.getElementById("loader"), img = d.getElementById("loaderLogo");
-  if(!L || !img) return;
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var MIN = reduce ? 150 : 650, closed = false;
-  function close(){ if(closed) return; closed = true; h.classList.add("is-loaded"); setTimeout(function(){ if(L.parentNode) L.parentNode.removeChild(L); }, 800); }
-  setTimeout(close, 3000); /* tope de seguridad */
-  function raf2(cb){ requestAnimationFrame(function(){ requestAnimationFrame(cb); }); }
-  function start(){
-    L.classList.add("is-on");
-    raf2(function(){ /* logo ya pintado */
-      var go = function(){ raf2(function(){ setTimeout(close, MIN); }); };
-      if(d.readyState === "loading") d.addEventListener("DOMContentLoaded", go); else go();
-    });
-  }
-  if(img.complete && img.naturalWidth) start();
-  else { img.addEventListener("load", start); img.addEventListener("error", close); }
-})();
-</script>
+<script src="inicio.js"></script>
 
 <div class="topbar">
   <p>Envío gratis a toda Colombia y pago contra entrega</p>
@@ -80,7 +56,7 @@
       <a href="#cubre-canas">Kit cubre canas</a>
       <a href="#dcapilar">Shampoo D'Capilar</a>
       <a href="#como-pedir">Cómo pedir</a>
-      <a class="btn btn--primary nav__wa" data-wa="Hola WellNen, quiero información sobre sus productos." href="#contacto">
+      <a class="btn btn--primary nav__wa" data-wa="Hola WellNen, quiero información sobre sus productos." href="https://wa.me/573145093256">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Escríbenos por WhatsApp
       </a>
     </nav>
@@ -108,10 +84,11 @@
         <p class="hero__lead">Suplementos y cuidado para tu cabello. Pides por WhatsApp, el envío es gratis y pagas en la puerta de tu casa.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#suplementos">Ver productos</a>
-          <a class="btn btn--line" data-wa="Hola WellNen, quiero información sobre sus productos." href="#contacto"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Escríbenos</a>
+          <a class="btn btn--line" data-wa="Hola WellNen, quiero información sobre sus productos." href="https://wa.me/573145093256"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Escríbenos</a>
         </div>
       </div>
     </div>
+    <noscript><p class="wrap nojs">Tu navegador no deja mostrar los productos. <a href="https://wa.me/573145093256">Pídenos el catálogo por WhatsApp</a>.</p></noscript>
     <div class="shelf" id="shelf" role="region" aria-label="Todos los productos" tabindex="0">
       <ul class="shelf__row" id="shelfRow"></ul>
     </div>
@@ -148,7 +125,7 @@
       <fieldset class="tones" id="tones">
         <legend>Toca tu tono</legend>
         <div class="tones__row" id="toneRow"></div>
-        <p class="tones__note">Los colores son de referencia. ¿Dudas con el tuyo? <a data-wa="Hola WellNen, ¿me ayudan a elegir el tono del kit cubre canas?" href="#contacto">Te ayudamos por WhatsApp</a></p>
+        <p class="tones__note">Los colores son de referencia. ¿Dudas con el tuyo? <a data-wa="Hola WellNen, ¿me ayudan a elegir el tono del kit cubre canas?" href="https://wa.me/573145093256">Te ayudamos por WhatsApp</a></p>
       </fieldset>
 
       <div class="kit__buy buy">
@@ -156,7 +133,7 @@
         <p class="kit__status" id="toneStatus" role="status"></p>
         <div class="buy__ctas">
           <button class="btn btn--primary" type="button" data-add="cubre-canas"><span>Agregar al pedido</span></button>
-          <a class="btn btn--line" id="kitWa" data-wa="Hola WellNen, quiero pedir el kit cubre canas Secreto de Ángeles." href="#contacto"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Pedir por WhatsApp</a>
+          <a class="btn btn--line" id="kitWa" data-wa="Hola WellNen, quiero pedir el kit cubre canas Secreto de Ángeles." href="https://wa.me/573145093256"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Pedir por WhatsApp</a>
         </div>
       </div>
     </div>
@@ -180,7 +157,7 @@
           <p class="price"><strong data-precio="dcapilar">$59.900</strong> <span>frasco de 500 ml</span></p>
           <div class="buy__ctas">
             <button class="btn btn--primary" type="button" data-add="dcapilar"><span>Agregar al pedido</span></button>
-            <a class="btn btn--line" data-wa="Hola WellNen, quiero pedir el shampoo D'Capilar de 500 ml. Mi ciudad es: " href="#contacto"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Pedir por WhatsApp</a>
+            <a class="btn btn--line" data-wa="Hola WellNen, quiero pedir el shampoo D'Capilar de 500 ml. Mi ciudad es: " href="https://wa.me/573145093256"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Pedir por WhatsApp</a>
           </div>
         </div>
       </div>
@@ -205,14 +182,32 @@
     </div>
   </section>
 
+  <!-- CONFIANZA -->
+  <section class="calma" id="compra-tranquila">
+    <div class="wrap calma__in">
+      <h2 class="title">Compra con tranquilidad</h2>
+      <ul class="calma__list">
+        <li><h3>Pagas al recibir</h3><p>No hay pagos adelantados. Pagas cuando el pedido llega a tu casa.</p></li>
+        <li><h3>Sin tarjetas ni claves</h3><p>Aquí nadie te las pide. Si alguien lo hace a nombre de WellNen, no se las des.</p></li>
+        <li><h3>Siempre el mismo WhatsApp</h3><p>Te atendemos en el <strong>314 509 3256</strong>. Antes de pedir, mira que sea ese número.</p></li>
+        <li><h3>Garantía de ley</h3><p>¿Llegó dañado o no es lo que pediste? Escríbenos. <a href="condiciones.html#garantia">Ver condiciones</a></p></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- PREGUNTAS -->
   <section class="faq" id="preguntas">
     <div class="wrap faq__in">
-      <h2 class="title">Preguntas frecuentes</h2>
+      <div class="faq__head">
+        <h2 class="title">Preguntas frecuentes</h2>
+        <p>¿Tienes otra duda? <a data-wa="Hola WellNen, tengo una pregunta: " href="https://wa.me/573145093256">Escríbenos por WhatsApp</a></p>
+      </div>
       <div class="faq__list">
         <details><summary>¿Cómo pago?</summary><p>Contra entrega. Pagas cuando el pedido llega a tu casa.</p></details>
         <details><summary>¿Cuánto cuesta el envío?</summary><p>Nada. Es gratis a toda Colombia, aunque pidas un solo producto.</p></details>
         <details><summary>¿Cuánto se demora en llegar?</summary><p>Depende de tu ciudad. Escríbenos por WhatsApp y te contamos.</p></details>
+        <details><summary>¿Puedo devolver un producto?</summary><p>Si llegó dañado, vencido o no es el que pediste, escríbenos y lo resolvemos. Si cambiaste de opinión, la ley te da cinco días hábiles desde que lo recibes, con algunas excepciones. <a href="condiciones.html#retracto">Mira cuáles son</a>.</p></details>
+        <details><summary>¿Qué hacen con mis datos?</summary><p>Los usamos para entregar tu pedido y responderte. La página no tiene formularios ni te rastrea. <a href="privacidad.html">Lee cómo los tratamos</a>.</p></details>
         <details><summary>¿Qué trae el kit cubre canas?</summary><p>El shampoo cubre canas Secreto de Ángeles y un frasco de 120 ml de regalo. Viene en negro, castaño oscuro, castaño claro y rubio.</p></details>
         <details><summary>¿Los suplementos son medicamentos?</summary><p>No. Son un complemento de tu alimentación y no reemplazan la comida variada ni la consulta médica. Si estás en embarazo o lactancia, tienes alguna enfermedad o tomas medicamentos, consulta antes con tu médico.</p></details>
         <details><summary>¿Quién debe consultar antes de tomar el Magnesio y Potasio 5 en 1?</summary><p>Si tienes enfermedad renal o tomas medicamentos, consulta antes de consumir potasio.</p></details>
@@ -227,8 +222,8 @@
       <h2 class="cta__title">Tu bienestar puede ir más lejos</h2>
       <p class="cta__lead">¿No sabes cuál elegir? Cuéntanos qué buscas y te ayudamos.</p>
       <div class="cta__actions">
-        <a class="btn btn--lima" data-wa="Hola WellNen, quiero que me ayuden a elegir un producto." href="#contacto"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Escríbenos por WhatsApp</a>
-        <a class="cta__phone" data-wa="Hola WellNen, quiero hacer un pedido." href="#contacto">314 509 3256</a>
+        <a class="btn btn--lima" data-wa="Hola WellNen, quiero que me ayuden a elegir un producto." href="https://wa.me/573145093256"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Escríbenos por WhatsApp</a>
+        <a class="cta__phone" data-wa="Hola WellNen, quiero hacer un pedido." href="https://wa.me/573145093256">314 509 3256</a>
       </div>
     </div>
   </section>
@@ -249,9 +244,15 @@
       <p class="footer__h">Ayuda</p>
       <a href="#como-pedir">Cómo pedir</a>
       <a href="#preguntas">Preguntas frecuentes</a>
-      <a data-wa="Hola WellNen, quiero hacer un pedido." href="#contacto">WhatsApp 314 509 3256</a>
-      <a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a>
+      <a data-wa="Hola WellNen, quiero hacer un pedido." href="https://wa.me/573145093256">WhatsApp 314 509 3256</a>
+      <a id="igLink" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
     </div>
+    <nav class="footer__nav" aria-label="Información legal">
+      <p class="footer__h">Tu compra</p>
+      <a href="condiciones.html">Condiciones de compra</a>
+      <a href="privacidad.html">Privacidad y datos</a>
+      <a href="https://www.sic.gov.co/" target="_blank" rel="noopener noreferrer">Superintendencia de Industria y Comercio</a>
+    </nav>
   </div>
   <div class="wrap footer__base">
     <p>Los suplementos dietarios no son medicamentos y no reemplazan una alimentación balanceada ni la consulta médica.</p>
@@ -260,7 +261,7 @@
 </footer>
 
 <!-- WhatsApp flotante -->
-<a class="wa-float" data-wa="Hola WellNen, quiero información sobre sus productos." href="#contacto" aria-label="Escríbenos por WhatsApp">
+<a class="wa-float" data-wa="Hola WellNen, quiero información sobre sus productos." href="https://wa.me/573145093256" aria-label="Escríbenos por WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
 </a>
 
@@ -287,8 +288,9 @@
     </div>
     <div class="cart__foot" id="cartFoot" hidden>
       <div class="cart__total"><span>Total</span><strong id="cartTotal">$0</strong></div>
-      <a class="btn btn--primary btn--block" id="cartCheckout" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Enviar pedido por WhatsApp</a>
+      <a class="btn btn--primary btn--block" id="cartCheckout" href="#" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Enviar pedido por WhatsApp</a>
       <p class="cart__note">Envío gratis. Pagas cuando te llega.</p>
+      <p class="cart__note">Al enviar el pedido aceptas las <a href="condiciones.html" target="_blank">condiciones de compra</a> y el <a href="privacidad.html" target="_blank">tratamiento de tus datos</a>.</p>
     </div>
   </aside>
 </div>
@@ -296,7 +298,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- Íconos -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg class="iconos" width="0" height="0" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.15.17-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.39 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.17-.47-.29Z"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.5H6.2L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3" stroke-linecap="round"/></g></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>

@@ -8,12 +8,14 @@
 const CONFIG = {
   whatsapp: "573145093256", // 57 + número, sin +, espacios ni guiones
   instagram: "https://www.instagram.com/samira.bienestar/",
+  sitio: "https://wellnen.vercel.app/",
 };
 
 /* Productos: nombre, textos, foto y PRECIOS (en pesos, sin puntos).
    El orden de esta lista es el orden de la repisa de la portada.
    tipo:    "suplemento" sale en las tarjetas; "cabello" tiene su propia sección en index.html
    corto:   nombre para la etiqueta de la repisa
+   desc:    descripción para Google (los suplementos usan «para»)
    para:    frase de la tarjeta       detalle: puntos de «Ver detalles»
    aviso:   advertencia obligatoria   fondo: color suave de la tarjeta
    tonos:   si tiene, hay que elegir uno antes de agregar */
@@ -39,8 +41,10 @@ const PRODUCTS = [
       "Súmale movimiento y comida variada.",
     ], price:69000, oldPrice:80000 },
   { id:"cubre-canas", tipo:"cabello", img:"cubre-canas", w:253, img2:"cubre-canas-120", name:"Kit cubre canas Secreto de Ángeles", corto:"Kit cubre canas",
+    desc:"Shampoo cubre canas y un frasco de 120 ml de regalo, en 4 tonos.",
     tonos:[["negro","Negro"],["castano-oscuro","Castaño oscuro"],["castano-claro","Castaño claro"],["rubio","Rubio"]], price:69900 },
-  { id:"dcapilar", tipo:"cabello", img:"dcapilar", w:253, name:"Shampoo D'Capilar 500 ml", corto:"Shampoo D'Capilar", price:59900 },
+  { id:"dcapilar", tipo:"cabello", img:"dcapilar", w:253, name:"Shampoo D'Capilar 500 ml", corto:"Shampoo D'Capilar",
+    desc:"Shampoo de 500 ml con cebolla, romero y biotina, sin sal ni parabenos.", price:59900 },
   { id:"resveratrol", tipo:"suplemento", img:"resveratrol", w:436, fondo:"#E4D8EC", name:"Resveratrol 1000 mg", corto:"Resveratrol",
     para:"Con extracto de uva y vino tinto, colágeno y vitamina C.",
     detalle:[
@@ -67,13 +71,13 @@ const DIR = "assets/products/";
 /* foto pequeña en pantallas normales, grande en pantallas de alta resolución */
 const foto = (img, w, alt = "", extra = "") => `<img src="${DIR}${img}-s.webp" srcset="${DIR}${img}-s.webp 1x, ${DIR}${img}.webp 2x" alt="${alt}" width="${w}" height="820" decoding="async" ${extra}/>`;
 const icono = (id) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-const setWa = (a, msg) => { a.href = waLink(msg); a.target = "_blank"; a.rel = "noopener"; };
+const setWa = (a, msg) => { a.href = waLink(msg); a.target = "_blank"; a.rel = "noopener noreferrer"; };
 
 /* -------------------------------------------------------------
    3) Repisa, tarjetas y tonos
    ------------------------------------------------------------- */
-$("#shelfRow").innerHTML = PRODUCTS.map((p, i) => `
-  <li class="shelf__item shelf__item--${p.tipo}" style="--i:${i}">
+$("#shelfRow").innerHTML = PRODUCTS.map(p => `
+  <li class="shelf__item shelf__item--${p.tipo}">
     <a href="#${p.tipo === "suplemento" ? "p-" + p.id : p.id}">
       <span class="shelf__bottles">${foto(p.img, p.w)}${p.img2 ? foto(p.img2, 239) : ""}</span>
       <span class="shelf__tag"><span>${p.corto}</span><strong>${fmt(p.price)}</strong></span>
@@ -81,7 +85,7 @@ $("#shelfRow").innerHTML = PRODUCTS.map((p, i) => `
   </li>`).join("");
 
 $("#suppGrid").innerHTML = PRODUCTS.filter(p => p.tipo === "suplemento").map(p => `
-  <article class="card" id="p-${p.id}" style="--fondo:${p.fondo}">
+  <article class="card" id="p-${p.id}" data-id="${p.id}">
     <div class="card__img">${foto(p.img, p.w, `Frasco de ${p.name}`, 'loading="lazy"')}</div>
     <div class="card__body">
       <h3 class="card__name">${p.name}</h3>
@@ -102,6 +106,10 @@ $("#toneRow").innerHTML = byId["cubre-canas"].tonos.map(([id, name]) => `
     <span class="tone__name">${name}</span>
   </label>`).join("");
 
+/* la política de seguridad (vercel.json) no permite style="…" en el HTML: los colores se ponen desde aquí */
+$$(".shelf__item").forEach((el, i) => el.style.setProperty("--i", i));
+$$(".card").forEach(el => el.style.setProperty("--fondo", byId[el.dataset.id].fondo));
+
 /* precios escritos en index.html: salen siempre de la lista de arriba */
 $$("[data-precio]").forEach(el => el.textContent = fmt(byId[el.dataset.precio].price));
 $$("[data-antes]").forEach(el => el.textContent = fmt(byId[el.dataset.antes].oldPrice));
@@ -119,6 +127,19 @@ $$("[data-antes]").forEach(el => el.textContent = fmt(byId[el.dataset.antes].old
 $$("[data-wa]").forEach(a => setWa(a, a.dataset.wa));
 $("#igLink").href = CONFIG.instagram;
 $("#year").textContent = new Date().getFullYear();
+
+/* datos de la tienda para Google: nombre, contacto, productos y precios */
+(function datosGoogle(){
+  const s = document.createElement("script"), abs = (r) => CONFIG.sitio + r;
+  s.type = "application/ld+json";
+  s.textContent = JSON.stringify({ "@context":"https://schema.org", "@graph":[
+    { "@type":"OnlineStore", name:"WellNen", url:CONFIG.sitio, logo:abs("assets/brand/favicon.png"),
+      contactPoint:{ "@type":"ContactPoint", telephone:"+" + CONFIG.whatsapp, contactType:"customer service", areaServed:"CO", availableLanguage:"es" } },
+    ...PRODUCTS.map(p => ({ "@type":"Product", name:p.name, description:p.desc || p.para, image:abs(`${DIR}${p.img}.webp`),
+      offers:{ "@type":"Offer", price:p.price, priceCurrency:"COP", url:abs(`#${p.tipo === "suplemento" ? "p-" + p.id : p.id}`) } })),
+  ] });
+  document.head.append(s);
+})();
 
 /* -------------------------------------------------------------
    5) Encabezado y menú del celular
@@ -173,7 +194,7 @@ document.addEventListener("click", e => {
   const p = byId[b.dataset.sheet];
   $("#sheetIn").innerHTML = `
     <button class="icon-btn sheet__close" type="button" data-close aria-label="Cerrar detalles">${icono("x")}</button>
-    <div class="sheet__img" style="--fondo:${p.fondo}"><img src="${DIR}${p.img}.webp" alt="Frasco de ${p.name}" width="${p.w}" height="820" /></div>
+    <div class="sheet__img"><img src="${DIR}${p.img}.webp" alt="Frasco de ${p.name}" width="${p.w}" height="820" /></div>
     <div class="sheet__body">
       <h2 class="sheet__name" id="sheetName">${p.name}</h2>
       <p class="sheet__para">${p.para}</p>
@@ -182,9 +203,10 @@ document.addEventListener("click", e => {
       <p class="price"><strong>${fmt(p.price)}</strong> <span>${p.oldPrice ? `<s>Antes ${fmt(p.oldPrice)}</s><br />` : ""}envío gratis</span></p>
       <div class="buy__ctas">
         <button class="btn btn--primary" type="button" data-add="${p.id}"><span>Agregar al pedido</span></button>
-        <a class="btn btn--line" href="${waLink(`Hola WellNen, quiero pedir ${p.name} (${fmt(p.price)}). Mi ciudad es: `)}" target="_blank" rel="noopener">${icono("wa")} Pedir por WhatsApp</a>
+        <a class="btn btn--line" href="${waLink(`Hola WellNen, quiero pedir ${p.name} (${fmt(p.price)}). Mi ciudad es: `)}" target="_blank" rel="noopener noreferrer">${icono("wa")} Pedir por WhatsApp</a>
       </div>
     </div>`;
+  $(".sheet__img", sheet).style.setProperty("--fondo", p.fondo);
   sheet.showModal();
   sheet.scrollTop = 0;
 });
@@ -194,7 +216,7 @@ sheet.addEventListener("click", e => { if(e.target === sheet || e.target.closest
    8) Pedido: arma el mensaje de WhatsApp
    ------------------------------------------------------------- */
 (function cartModule(){
-  const KEY = "wellnen_cart";
+  const KEY = "wellnen_cart", MAX = 50; // máximo de unidades por producto
   const btn = $("#cartBtn"), count = $("#cartCount"), root = $("#cart"), closeBtn = $("#cartClose"),
         itemsEl = $("#cartItems"), emptyEl = $("#cartEmpty"), footEl = $("#cartFoot"), totalEl = $("#cartTotal"),
         checkout = $("#cartCheckout"), bar = $("#orderBar"), toastEl = $("#toast");
@@ -202,10 +224,11 @@ sheet.addEventListener("click", e => { if(e.target === sheet || e.target.closest
 
   /* cada línea: { id, tono, qty }. El mismo kit en dos tonos son dos líneas. */
   const keyOf = (it) => it.id + (it.tono ? "|" + it.tono : "");
-  const valid = (it) => it && byId[it.id] && (!byId[it.id].tonos || toneName(byId[it.id], it.tono));
+  // lo guardado en el navegador puede venir dañado o alterado: solo pasa lo que existe en PRODUCTS
+  const valid = (it) => it && Object.hasOwn(byId, it.id) && (!byId[it.id].tonos || toneName(byId[it.id], it.tono));
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) {}
-  cart = (Array.isArray(cart) ? cart : []).filter(valid).map(it => ({ id:it.id, tono:it.tono, qty:Math.max(1, it.qty | 0) }));
+  cart = (Array.isArray(cart) ? cart : []).filter(valid).map(it => ({ id:it.id, tono:byId[it.id].tonos ? it.tono : undefined, qty:Math.min(MAX, Math.max(1, it.qty | 0)) }));
 
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch(e) {} };
   const totalQty = (c = cart) => c.reduce((s, it) => s + it.qty, 0);
@@ -259,7 +282,7 @@ sheet.addEventListener("click", e => { if(e.target === sheet || e.target.closest
     const p = byId[b.dataset.add], tono = p.tonos ? toneNow() : undefined;
     if(p.tonos && !tono) return askTone();
     const it = { id:p.id, tono, qty:1 }, ex = cart.find(c => keyOf(c) === keyOf(it));
-    if(ex) ex.qty++; else cart.push(it);
+    if(ex) ex.qty = Math.min(MAX, ex.qty + 1); else cart.push(it);
     render(true);
     const label = b.querySelector("span");
     label.dataset.t ||= label.textContent;
@@ -273,7 +296,7 @@ sheet.addEventListener("click", e => { if(e.target === sheet || e.target.closest
   itemsEl.addEventListener("click", e => {
     const act = e.target.closest("[data-act]")?.dataset.act; if(!act) return;
     const key = e.target.closest(".cart__row").dataset.key, it = cart.find(c => keyOf(c) === key); if(!it) return;
-    if(act === "inc") it.qty++; else if(act === "dec") it.qty--;
+    if(act === "inc") it.qty = Math.min(MAX, it.qty + 1); else if(act === "dec") it.qty--;
     if(act === "del" || it.qty <= 0) cart = cart.filter(c => c !== it);
     render();
     // el listado se vuelve a dibujar: se devuelve el foco al mismo botón
@@ -306,8 +329,10 @@ sheet.addEventListener("click", e => { if(e.target === sheet || e.target.closest
   checkout.addEventListener("click", () => setTimeout(close, 400));
 
   function toast(msg){
-    toastEl.innerHTML = `<span>${msg}</span><button type="button">Ver pedido</button>`;
-    $("button", toastEl).addEventListener("click", open);
+    const t = document.createElement("span"), b = document.createElement("button");
+    t.textContent = msg; b.type = "button"; b.textContent = "Ver pedido";
+    b.addEventListener("click", open);
+    toastEl.replaceChildren(t, b);
     toastEl.classList.add("is-on");
     clearTimeout(toastEl._t);
     toastEl._t = setTimeout(() => toastEl.classList.remove("is-on"), 3600);

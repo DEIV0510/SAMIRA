@@ -7,7 +7,9 @@ El cliente arma su pedido y lo envía por WhatsApp con productos, tono y total y
 HTML, CSS y JS puros: se abre con doble clic en `index.html` (o `node server.js` → http://localhost:5200).
 
 ## Qué editar (arriba de `script.js`)
-- `CONFIG.whatsapp`: número (57 + número, sin espacios).
+- `CONFIG.whatsapp`: número (57 + número, sin espacios). Si cambia, cámbialo también en `index.html`,
+  `condiciones.html`, `privacidad.html` y `404.html`.
+- `CONFIG.sitio`: dirección de la tienda. Si cambia, ajusta también `sitemap.xml`, `robots.txt` y los enlaces `canonical` y `og:`.
 - `CONFIG.instagram`: enlace de Instagram.
 - `PRODUCTS`: nombre, frases, foto, advertencias, tonos y **precios** (en pesos, sin puntos).
   Un cambio de precio aquí se ve en toda la página y en el mensaje de WhatsApp.
@@ -26,8 +28,20 @@ marfil `#F8F6ED`, beige `#E9E4D7`, verde bosque `#1F3D2E`, verde salvia `#2E5A3B
 lima `#C5E85E` (solo acentos), dorado suave `#D9C8A5`, carbón `#1E1E1E`.
 Letras: Plus Jakarta Sans (títulos y textos) y Montserrat (etiquetas y botones).
 
+## Seguridad
+- `../vercel.json` pone las protecciones: solo cargan archivos de la propia página, nadie puede meterla dentro de otra
+  y no hay acceso a cámara, micrófono ni ubicación. `server.js` usa las mismas reglas para probar en el computador.
+- Por esa política no funcionan `style="…"` ni `<script>` escritos dentro del HTML. Van en `styles.css` y en los `.js`.
+- Para agregar algo de afuera (píxel de Facebook, Google Analytics, un video) hay que autorizar su dirección en
+  `Content-Security-Policy` y contarlo en `privacidad.html`.
+- `../.vercelignore` evita que se publiquen los archivos de trabajo. El repositorio es público: nunca guardes aquí claves.
+
 Vercel publica esta carpeta (`pagina-web`); lo indica el `vercel.json` de la carpeta principal.
 
 ## Archivos
+- `index.html`, `styles.css`, `script.js`: la tienda. `inicio.js`: la pantalla de carga.
+- `condiciones.html` y `privacidad.html`: compra, garantía, retracto y datos personales. `404.html`: página de error.
+- `robots.txt` y `sitemap.xml`: para que Google encuentre las páginas.
+- `assets/fonts/`: letras de la marca, con licencia SIL Open Font License 1.1.
 - `assets/brand/`: logos, sello de la pantalla de carga, favicon e imagen para compartir.
 - `assets/products/`: frascos sin fondo, mechones de los 4 tonos (`tono-*.webp`) y escena del shampoo.
