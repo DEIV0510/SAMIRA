@@ -7,7 +7,7 @@
    ------------------------------------------------------------- */
 const CONFIG = {
   whatsapp: "573145093256", // 57 + número, sin +, espacios ni guiones
-  instagram: "https://www.instagram.com/samira.bienestar/",
+  instagram: "https://www.instagram.com/wellnen1/",
   sitio: "https://wellnen.vercel.app/",
 };
 
