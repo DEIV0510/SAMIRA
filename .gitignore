@@ -13,3 +13,7 @@ _material-suplementos/
 
 # Todo el material de WellNen (videos, imagenes, marca, planes): solo en el computador
 contenido/
+
+# Instrucciones de Claude: solo en el computador
+/.claude/
+/CLAUDE.md
