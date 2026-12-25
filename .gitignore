@@ -10,3 +10,6 @@ desktop.ini
 # Materiales fuente (imágenes/videos originales) — no versionar
 _material-extra/
 _material-suplementos/
+
+# Todo el material de WellNen (videos, imagenes, marca, planes): solo en el computador
+contenido/
