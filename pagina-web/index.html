@@ -1,17 +1,24 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>WellNen · Suplementos para tu bienestar, energía y equilibrio</title>
-<meta name="description" content="WellNen: NAD+ y Resveratrol, Omega 3 y Magnesio y Potasio 5 en 1. A $70.000 con envío gratis a toda Colombia y pago contra entrega. Pide por WhatsApp." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>WellNen: suplementos y cuidado del cabello con pago contra entrega</title>
+<meta name="description" content="Suplementos, kit cubre canas en 4 tonos y shampoo D'Capilar. Envío gratis a toda Colombia y pago contra entrega. Pide por WhatsApp." />
 <meta name="theme-color" content="#1F3D2E" />
 
+<!-- Vista previa al compartir el enlace (WhatsApp, Facebook, Instagram) -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="WellNen" />
-<meta property="og:title" content="WellNen · Bienestar, energía y equilibrio" />
-<meta property="og:description" content="Suplementos a $70.000 con envío gratis a toda Colombia y pago contra entrega. Pide por WhatsApp." />
+<meta property="og:title" content="WellNen: suplementos y cuidado del cabello" />
+<meta property="og:description" content="Envío gratis a toda Colombia y pagas cuando te llega. Pide por WhatsApp." />
 <meta property="og:locale" content="es_CO" />
+<meta property="og:url" content="https://wellnen.vercel.app/" />
+<meta property="og:image" content="https://wellnen.vercel.app/assets/brand/compartir.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Los productos WellNen en una repisa" />
+<meta name="twitter:card" content="summary_large_image" />
 
 <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="256x256" href="assets/brand/favicon.png" />
@@ -25,11 +32,12 @@
 <link rel="stylesheet" href="styles.css" />
 <script>
   document.documentElement.classList.add("js");
-  /* Red de seguridad: si el JS principal no llega, a los 6 s se muestra todo. script.js la cancela al arrancar. */
-  window.__wnShowAll = setTimeout(function(){ document.documentElement.classList.add("show-all", "is-loaded"); }, 6000);
+  /* Red de seguridad: si algo falla, a los 5 s se muestra todo igual. */
+  setTimeout(function(){ document.documentElement.classList.add("is-loaded"); }, 5000);
 </script>
 </head>
 <body>
+<a class="skip" href="#inicio">Ir al contenido</a>
 
 <!-- Pantalla de carga -->
 <div class="loader" id="loader" aria-hidden="true">
@@ -41,9 +49,9 @@
   var d = document, h = d.documentElement, L = d.getElementById("loader"), img = d.getElementById("loaderLogo");
   if(!L || !img) return;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var MIN = reduce ? 250 : 1100, closed = false;
+  var MIN = reduce ? 150 : 650, closed = false;
   function close(){ if(closed) return; closed = true; h.classList.add("is-loaded"); setTimeout(function(){ if(L.parentNode) L.parentNode.removeChild(L); }, 800); }
-  setTimeout(close, 4000); /* tope de seguridad */
+  setTimeout(close, 3000); /* tope de seguridad */
   function raf2(cb){ requestAnimationFrame(function(){ requestAnimationFrame(cb); }); }
   function start(){
     L.classList.add("is-on");
@@ -58,7 +66,7 @@
 </script>
 
 <div class="topbar">
-  <p>Envío gratis<span class="topbar__x"> a toda Colombia</span> <span aria-hidden="true">·</span> Pago contra entrega</p>
+  <p>Envío gratis a toda Colombia y pago contra entrega</p>
 </div>
 
 <header class="header" id="header">
@@ -68,10 +76,11 @@
     </a>
 
     <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#productos">Productos</a>
+      <a href="#suplementos">Suplementos</a>
+      <a href="#cubre-canas">Kit cubre canas</a>
+      <a href="#dcapilar">Shampoo D'Capilar</a>
       <a href="#como-pedir">Cómo pedir</a>
-      <a href="#contacto">Contacto</a>
-      <a class="btn btn--primary nav__wa" data-wa="Hola WellNen, quiero información sobre sus suplementos." href="#contacto">
+      <a class="btn btn--primary nav__wa" data-wa="Hola WellNen, quiero información sobre sus productos." href="#contacto">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Escríbenos por WhatsApp
       </a>
     </nav>
@@ -89,106 +98,136 @@
   </div>
 </header>
 
-<main id="inicio">
+<main id="inicio" tabindex="-1">
 
-  <!-- HERO -->
+  <!-- PORTADA: la repisa con todos los productos (sale de PRODUCTS en script.js) -->
   <section class="hero">
-    <div class="wrap hero__in">
-      <div class="hero__copy">
-        <h1 class="hero__title">Tu bienestar puede ir <span class="hero__mark">más lejos.</span></h1>
-        <p class="hero__lead">Suplementos para tu energía, tu descanso y tu equilibrio. Pídelos por WhatsApp y págalos cuando te lleguen.</p>
-        <p class="hero__offer">
-          <span class="hero__price">$70.000</span>
-          <span class="hero__offer-txt">cada producto<br /><s>Antes $85.000</s></span>
-        </p>
+    <div class="wrap hero__copy">
+      <h1 class="hero__title">Cuídate hoy.<br />Paga cuando <span>te llegue.</span></h1>
+      <div class="hero__side">
+        <p class="hero__lead">Suplementos y cuidado para tu cabello. Pides por WhatsApp, el envío es gratis y pagas en la puerta de tu casa.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#productos">Ver productos</a>
-          <a class="btn btn--line" data-wa="Hola WellNen, quiero información sobre sus suplementos." href="#contacto">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Escríbenos
-          </a>
+          <a class="btn btn--primary" href="#suplementos">Ver productos</a>
+          <a class="btn btn--line" data-wa="Hola WellNen, quiero información sobre sus productos." href="#contacto"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Escríbenos</a>
         </div>
       </div>
+    </div>
+    <div class="shelf" id="shelf" role="region" aria-label="Todos los productos" tabindex="0">
+      <ul class="shelf__row" id="shelfRow"></ul>
+    </div>
+  </section>
 
-      <div class="hero__visual" aria-hidden="true">
-        <span class="hero__band"></span>
-        <span class="hero__ring hero__ring--1"></span>
-        <span class="hero__ring hero__ring--2"></span>
-        <span class="hero__disc"></span>
-        <span class="hero__floor"></span>
-        <img class="hero__bottle hero__bottle--l" src="assets/products/omega3.webp" alt="" width="414" height="820" />
-        <img class="hero__bottle hero__bottle--r" src="assets/products/magnesio-potasio.webp" alt="" width="452" height="820" />
-        <img class="hero__bottle hero__bottle--c" src="assets/products/nad-resveratrol.webp" alt="" width="433" height="820" fetchpriority="high" />
+  <!-- SUPLEMENTOS (salen de PRODUCTS en script.js) -->
+  <section class="supps" id="suplementos">
+    <div class="wrap">
+      <div class="supps__head">
+        <h2 class="title">Cinco suplementos, un mismo precio</h2>
+        <p class="supps__price"><strong data-precio="omega3">$69.000</strong> <span>cada uno<br /><s>Antes <span data-antes="omega3">$80.000</span></s></span></p>
+      </div>
+      <div class="supps__grid" id="suppGrid"></div>
+      <p class="legal">Estos productos no son medicamentos.</p>
+    </div>
+  </section>
+
+  <!-- KIT CUBRE CANAS -->
+  <section class="kit" id="cubre-canas">
+    <div class="wrap kit__in">
+      <div class="kit__intro">
+        <h2 class="title">Cubre tus canas en tu casa</h2>
+        <p class="lead">Kit Secreto de Ángeles: el shampoo cubre canas y un frasco de 120 ml de regalo, en el tono que elijas.</p>
+      </div>
+
+      <div class="kit__bottles">
+        <img src="assets/products/cubre-canas.webp" alt="Shampoo cubre canas Secreto de Ángeles" width="253" height="820" loading="lazy" decoding="async" />
+        <figure>
+          <figcaption>De regalo</figcaption>
+          <img src="assets/products/cubre-canas-120.webp" alt="Frasco cubre canas de 120 ml" width="225" height="773" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+
+      <fieldset class="tones" id="tones">
+        <legend>Toca tu tono</legend>
+        <div class="tones__row" id="toneRow"></div>
+        <p class="tones__note">Los colores son de referencia. ¿Dudas con el tuyo? <a data-wa="Hola WellNen, ¿me ayudan a elegir el tono del kit cubre canas?" href="#contacto">Te ayudamos por WhatsApp</a></p>
+      </fieldset>
+
+      <div class="kit__buy buy">
+        <p class="price"><strong data-precio="cubre-canas">$69.900</strong> <span>el kit completo</span></p>
+        <p class="kit__status" id="toneStatus" role="status"></p>
+        <div class="buy__ctas">
+          <button class="btn btn--primary" type="button" data-add="cubre-canas"><span>Agregar al pedido</span></button>
+          <a class="btn btn--line" id="kitWa" data-wa="Hola WellNen, quiero pedir el kit cubre canas Secreto de Ángeles." href="#contacto"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Pedir por WhatsApp</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- PILARES DE MARCA -->
-  <section class="pillars" aria-label="Bienestar, energía y equilibrio">
-    <div class="wrap pillars__in">
-      <a class="pillar" href="#p-omega3">
-        <svg class="pillar__ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-bienestar"/></svg>
-        <div><h2 class="pillar__t">Bienestar</h2><p>Omega 3</p></div>
-      </a>
-      <a class="pillar" href="#p-nad">
-        <svg class="pillar__ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-energia"/></svg>
-        <div><h2 class="pillar__t">Energía</h2><p>NAD+ y Resveratrol</p></div>
-      </a>
-      <a class="pillar" href="#p-magnesio-potasio">
-        <svg class="pillar__ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-equilibrio"/></svg>
-        <div><h2 class="pillar__t">Equilibrio</h2><p>Magnesio y Potasio 5 en 1</p></div>
-      </a>
-    </div>
-  </section>
-
-  <!-- PRODUCTOS -->
-  <section class="products" id="productos">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2 class="sec-title">Elige tu suplemento</h2>
-        <p class="sec-lead">Los tres a <strong>$70.000</strong> (antes $85.000). Agrega los que quieras y envía tu pedido por WhatsApp.</p>
+  <!-- SHAMPOO D'CAPILAR -->
+  <section class="dcap" id="dcapilar">
+    <picture>
+      <source media="(max-width: 860px)" srcset="assets/products/dcapilar-escena-m.webp" width="1000" height="1200" />
+      <img class="dcap__img" src="assets/products/dcapilar-escena.webp" alt="Shampoo D'Capilar de 500 ml junto a una cebolla morada y ramas de romero" width="2000" height="1200" loading="lazy" decoding="async" />
+    </picture>
+    <div class="wrap dcap__in">
+      <div class="dcap__txt">
+        <h2 class="title">Cebolla en tu pelo, sin llorar</h2>
+        <p class="lead">Shampoo D'Capilar de 500 ml para lavar y cuidar tu cabello.</p>
+        <dl class="dcap__list">
+          <div><dt>Lleva</dt><dd>cebolla, romero y biotina</dd></div>
+          <div><dt>No lleva</dt><dd>sal ni parabenos</dd></div>
+        </dl>
+        <div class="buy">
+          <p class="price"><strong data-precio="dcapilar">$59.900</strong> <span>frasco de 500 ml</span></p>
+          <div class="buy__ctas">
+            <button class="btn btn--primary" type="button" data-add="dcapilar"><span>Agregar al pedido</span></button>
+            <a class="btn btn--line" data-wa="Hola WellNen, quiero pedir el shampoo D'Capilar de 500 ml. Mi ciudad es: " href="#contacto"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Pedir por WhatsApp</a>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="feats" id="productList"></div>
-    <div class="wrap">
-      <p class="products__help reveal">¿No sabes cuál elegir? <a data-wa="Hola WellNen, ¿me ayudan a elegir el suplemento indicado para mí?" href="#contacto">Te ayudamos por WhatsApp</a></p>
     </div>
   </section>
 
   <!-- CÓMO PEDIR -->
   <section class="steps" id="como-pedir">
-    <div class="wrap">
-      <h2 class="sec-title reveal">Cómo pedir</h2>
-      <ol class="steps__list">
-        <li class="step reveal">
-          <span class="step__n">01</span>
-          <h3 class="step__t">Elige tus productos</h3>
-          <p>Agrégalos a tu pedido desde esta página.</p>
-        </li>
-        <li class="step reveal">
-          <span class="step__n">02</span>
-          <h3 class="step__t">Envía el pedido por WhatsApp</h3>
-          <p>Te llega listo con los productos y el total. Solo confirmamos tus datos.</p>
-        </li>
-        <li class="step reveal">
-          <span class="step__n">03</span>
-          <h3 class="step__t">Recibe y paga en casa</h3>
-          <p>Envío gratis a toda Colombia. Pagas cuando te llega.</p>
-        </li>
-      </ol>
+    <div class="wrap steps__in">
+      <div>
+        <h2 class="title">Pides en tres pasos</h2>
+        <ol class="steps__list">
+          <li><h3>Elige tus productos</h3><p>Agrégalos a tu pedido desde esta página.</p></li>
+          <li><h3>Envía el pedido por WhatsApp</h3><p>El mensaje ya va escrito. Solo agregas tu nombre, tu ciudad y tu dirección.</p></li>
+          <li><h3>Recibe y paga en tu casa</h3><p>El envío es gratis y pagas cuando te llega.</p></li>
+        </ol>
+      </div>
+      <figure class="chat">
+        <figcaption id="chatCap">Así nos llega un pedido</figcaption>
+        <p class="chat__msg" id="chatMsg"></p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS -->
+  <section class="faq" id="preguntas">
+    <div class="wrap faq__in">
+      <h2 class="title">Preguntas frecuentes</h2>
+      <div class="faq__list">
+        <details><summary>¿Cómo pago?</summary><p>Contra entrega. Pagas cuando el pedido llega a tu casa.</p></details>
+        <details><summary>¿Cuánto cuesta el envío?</summary><p>Nada. Es gratis a toda Colombia, aunque pidas un solo producto.</p></details>
+        <details><summary>¿Cuánto se demora en llegar?</summary><p>Depende de tu ciudad. Escríbenos por WhatsApp y te contamos.</p></details>
+        <details><summary>¿Qué trae el kit cubre canas?</summary><p>El shampoo cubre canas Secreto de Ángeles y un frasco de 120 ml de regalo. Viene en negro, castaño oscuro, castaño claro y rubio.</p></details>
+        <details><summary>¿Los suplementos son medicamentos?</summary><p>No. Son un complemento de tu alimentación y no reemplazan la comida variada ni la consulta médica. Si estás en embarazo o lactancia, tienes alguna enfermedad o tomas medicamentos, consulta antes con tu médico.</p></details>
+        <details><summary>¿Quién debe consultar antes de tomar el Magnesio y Potasio 5 en 1?</summary><p>Si tienes enfermedad renal o tomas medicamentos, consulta antes de consumir potasio.</p></details>
+      </div>
     </div>
   </section>
 
   <!-- CONTACTO -->
   <section class="cta" id="contacto">
     <span class="cta__band" aria-hidden="true"></span>
-    <span class="cta__ring" aria-hidden="true"></span>
-    <div class="wrap cta__in reveal">
-      <h2 class="cta__title">¿No sabes cuál elegir?</h2>
-      <p class="cta__lead">Cuéntanos qué buscas y te recomendamos el suplemento indicado para ti.</p>
+    <div class="wrap cta__in">
+      <h2 class="cta__title">Tu bienestar puede ir más lejos</h2>
+      <p class="cta__lead">¿No sabes cuál elegir? Cuéntanos qué buscas y te ayudamos.</p>
       <div class="cta__actions">
-        <a class="btn btn--lima" data-wa="Hola WellNen, quiero que me ayuden a elegir un suplemento." href="#contacto">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Escríbenos por WhatsApp
-        </a>
+        <a class="btn btn--lima" data-wa="Hola WellNen, quiero que me ayuden a elegir un producto." href="#contacto"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Escríbenos por WhatsApp</a>
         <a class="cta__phone" data-wa="Hola WellNen, quiero hacer un pedido." href="#contacto">314 509 3256</a>
       </div>
     </div>
@@ -198,15 +237,18 @@
 <footer class="footer">
   <div class="wrap footer__in">
     <div class="footer__brand">
-      <img src="assets/brand/wellnen-logo-claro.webp" alt="WellNen · Bienestar, energía y equilibrio" width="900" height="219" loading="lazy" />
+      <img src="assets/brand/wellnen-logo-claro.webp" alt="WellNen. Bienestar, energía y equilibrio" width="900" height="219" loading="lazy" />
     </div>
     <nav class="footer__nav" aria-label="Tienda">
       <p class="footer__h">Tienda</p>
-      <a href="#productos">Productos</a>
-      <a href="#como-pedir">Cómo pedir</a>
+      <a href="#suplementos">Suplementos</a>
+      <a href="#cubre-canas">Kit cubre canas</a>
+      <a href="#dcapilar">Shampoo D'Capilar</a>
     </nav>
     <div class="footer__nav">
-      <p class="footer__h">Contacto</p>
+      <p class="footer__h">Ayuda</p>
+      <a href="#como-pedir">Cómo pedir</a>
+      <a href="#preguntas">Preguntas frecuentes</a>
       <a data-wa="Hola WellNen, quiero hacer un pedido." href="#contacto">WhatsApp 314 509 3256</a>
       <a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a>
     </div>
@@ -218,9 +260,15 @@
 </footer>
 
 <!-- WhatsApp flotante -->
-<a class="wa-float" data-wa="Hola WellNen, quiero información sobre sus suplementos." href="#contacto" aria-label="Escríbenos por WhatsApp">
+<a class="wa-float" data-wa="Hola WellNen, quiero información sobre sus productos." href="#contacto" aria-label="Escríbenos por WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
 </a>
+
+<!-- Barra del pedido (solo celular, cuando hay productos) -->
+<button class="orderbar" id="orderBar" type="button" hidden><span id="orderBarQty"></span><strong id="orderBarTotal"></strong><span>Ver pedido</span></button>
+
+<!-- Detalle de un suplemento -->
+<dialog class="sheet" id="sheet" aria-labelledby="sheetName"><div class="sheet__in" id="sheetIn"></div></dialog>
 
 <!-- Pedido (carrito) -->
 <div class="cart" id="cart" aria-hidden="true">
@@ -228,21 +276,19 @@
   <aside class="cart__panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
     <div class="cart__head">
       <h2 class="cart__title" id="cartTitle">Tu pedido</h2>
-      <button class="cart__close" id="cartClose" type="button" aria-label="Cerrar pedido">
+      <button class="icon-btn" id="cartClose" type="button" aria-label="Cerrar pedido">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
       </button>
     </div>
     <div class="cart__items" id="cartItems"></div>
     <div class="cart__empty" id="cartEmpty">
       <p>Aún no agregas productos.</p>
-      <a class="btn btn--line" href="#productos" id="cartBrowse">Ver productos</a>
+      <a class="btn btn--line" href="#suplementos" id="cartBrowse">Ver productos</a>
     </div>
     <div class="cart__foot" id="cartFoot" hidden>
       <div class="cart__total"><span>Total</span><strong id="cartTotal">$0</strong></div>
-      <a class="btn btn--primary btn--block" id="cartCheckout" href="#" target="_blank" rel="noopener">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Enviar pedido por WhatsApp
-      </a>
-      <p class="cart__note">Envío gratis a toda Colombia · Pago contra entrega</p>
+      <a class="btn btn--primary btn--block" id="cartCheckout" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Enviar pedido por WhatsApp</a>
+      <p class="cart__note">Envío gratis. Pagas cuando te llega.</p>
     </div>
   </aside>
 </div>
@@ -255,9 +301,6 @@
   <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.5H6.2L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3" stroke-linecap="round"/></g></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-bienestar" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M16 25c-2.6-2.3-3.6-5.6-2.8-9.4.5-2.2 1.5-4.1 2.8-5.6 1.3 1.5 2.3 3.4 2.8 5.6.8 3.8-.2 7.1-2.8 9.4Z"/><path d="M15.2 25C11 25 7.4 22.4 6 18.4c3-.6 5.8.2 7.6 1.9"/><path d="M16.8 25c4.2 0 7.8-2.6 9.2-6.6-3-.6-5.8.2-7.6 1.9"/><path d="M8 27.5h16"/></g></symbol>
-  <symbol id="i-energia" viewBox="0 0 32 32"><path d="M18.2 4 8.5 18h6.6l-1.4 10L23.5 14H17l1.2-10Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-  <symbol id="i-equilibrio" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="16" cy="24" rx="9" ry="3.4"/><ellipse cx="16" cy="16.6" rx="6.4" ry="2.9"/><ellipse cx="16" cy="10" rx="4" ry="2.3"/></g></symbol>
 </svg>
 
 <script src="script.js"></script>
