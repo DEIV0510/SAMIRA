@@ -17,8 +17,7 @@ const CONFIG = {
    corto:   nombre para la etiqueta de la repisa
    desc:    descripción para Google (los suplementos usan «para»)
    para:    frase de la tarjeta       detalle: puntos de «Ver detalles»
-   aviso:   advertencia obligatoria   fondo: color suave de la tarjeta
-   tonos:   si tiene, hay que elegir uno antes de agregar */
+   aviso:   advertencia obligatoria   fondo: color suave de la tarjeta */
 const PRODUCTS = [
   { id:"omega3", tipo:"suplemento", img:"omega3", w:414, fondo:"#F2E6C3", name:"Omega 3", corto:"Omega 3",
     para:"Grasas buenas para el funcionamiento normal de tu corazón, tu cerebro y tu vista.",
@@ -40,9 +39,6 @@ const PRODUCTS = [
       "La vitamina D3 ayuda a tu cuerpo a absorber el calcio.",
       "Súmale movimiento y comida variada.",
     ], price:69000, oldPrice:80000 },
-  { id:"cubre-canas", tipo:"cabello", img:"cubre-canas", w:253, img2:"cubre-canas-120", name:"Kit cubre canas Secreto de Ángeles", corto:"Kit cubre canas",
-    desc:"Shampoo cubre canas y un frasco de 120 ml de regalo, en 4 tonos.",
-    tonos:[["negro","Negro"],["castano-oscuro","Castaño oscuro"],["castano-claro","Castaño claro"],["rubio","Rubio"]], price:69900 },
   { id:"dcapilar", tipo:"cabello", img:"dcapilar", w:253, name:"Shampoo D'Capilar 500 ml", corto:"Shampoo D'Capilar",
     desc:"Shampoo de 500 ml con cebolla, romero y biotina, sin sal ni parabenos.", price:59900 },
   { id:"resveratrol", tipo:"suplemento", img:"resveratrol", w:436, fondo:"#E4D8EC", name:"Resveratrol 1000 mg", corto:"Resveratrol",
@@ -74,12 +70,12 @@ const icono = (id) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><
 const setWa = (a, msg) => { a.href = waLink(msg); a.target = "_blank"; a.rel = "noopener noreferrer"; };
 
 /* -------------------------------------------------------------
-   3) Repisa, tarjetas y tonos
+   3) Repisa y tarjetas
    ------------------------------------------------------------- */
 $("#shelfRow").innerHTML = PRODUCTS.map(p => `
   <li class="shelf__item shelf__item--${p.tipo}">
     <a href="#${p.tipo === "suplemento" ? "p-" + p.id : p.id}">
-      <span class="shelf__bottles">${foto(p.img, p.w)}${p.img2 ? foto(p.img2, 239) : ""}</span>
+      <span class="shelf__bottles">${foto(p.img, p.w)}</span>
       <span class="shelf__tag"><span>${p.corto}</span><strong>${fmt(p.price)}</strong></span>
     </a>
   </li>`).join("");
@@ -98,13 +94,6 @@ $("#suppGrid").innerHTML = PRODUCTS.filter(p => p.tipo === "suplemento").map(p =
       </div>
     </div>
   </article>`).join("");
-
-$("#toneRow").innerHTML = byId["cubre-canas"].tonos.map(([id, name]) => `
-  <label class="tone">
-    <input type="radio" name="tono" value="${id}" />
-    <span class="tone__hair"><img src="${DIR}tono-${id}.webp" alt="" width="262" height="838" loading="lazy" decoding="async" /></span>
-    <span class="tone__name">${name}</span>
-  </label>`).join("");
 
 /* la política de seguridad (vercel.json) no permite style="…" en el HTML: los colores se ponen desde aquí */
 $$(".shelf__item").forEach((el, i) => el.style.setProperty("--i", i));
@@ -164,29 +153,7 @@ addEventListener("keydown", e => { if(e.key === "Escape" && nav.classList.contai
 matchMedia("(min-width: 1001px)").addEventListener("change", e => { if(e.matches) setMenu(false); });
 
 /* -------------------------------------------------------------
-   6) Tono del kit
-   ------------------------------------------------------------- */
-const tones = $("#tones"), toneStatus = $("#toneStatus");
-const toneName = (p, id) => p.tonos?.find(t => t[0] === id)?.[1];
-const toneNow = () => $("input[name=tono]:checked")?.value;
-tones.addEventListener("change", () => {
-  const n = toneName(byId["cubre-canas"], toneNow());
-  tones.classList.remove("is-missing");
-  toneStatus.classList.remove("is-error");
-  toneStatus.textContent = `Tono elegido: ${n}`;
-  setWa($("#kitWa"), `Hola WellNen, quiero pedir el kit cubre canas Secreto de Ángeles en tono ${n.toLowerCase()}. Mi ciudad es: `);
-});
-function askTone(){
-  tones.classList.remove("is-missing"); void tones.offsetWidth; tones.classList.add("is-missing");
-  toneStatus.classList.add("is-error");
-  toneStatus.textContent = "Elige tu tono para agregar el kit.";
-  const r = tones.getBoundingClientRect();
-  if(r.top < 80 || r.bottom > innerHeight) tones.scrollIntoView({ block:"center" });
-  $("input[name=tono]").focus({ preventScroll:true });
-}
-
-/* -------------------------------------------------------------
-   7) Detalle de un suplemento
+   6) Detalle de un suplemento
    ------------------------------------------------------------- */
 const sheet = $("#sheet");
 document.addEventListener("click", e => {
@@ -213,7 +180,7 @@ document.addEventListener("click", e => {
 sheet.addEventListener("click", e => { if(e.target === sheet || e.target.closest("[data-close]")) sheet.close(); });
 
 /* -------------------------------------------------------------
-   8) Pedido: arma el mensaje de WhatsApp
+   7) Pedido: arma el mensaje de WhatsApp
    ------------------------------------------------------------- */
 (function cartModule(){
   const KEY = "wellnen_cart", MAX = 50; // máximo de unidades por producto
@@ -222,22 +189,20 @@ sheet.addEventListener("click", e => { if(e.target === sheet || e.target.closest
         checkout = $("#cartCheckout"), bar = $("#orderBar"), toastEl = $("#toast");
   const detras = [$(".topbar"), header, $("main"), $(".footer"), $(".wa-float"), bar];
 
-  /* cada línea: { id, tono, qty }. El mismo kit en dos tonos son dos líneas. */
-  const keyOf = (it) => it.id + (it.tono ? "|" + it.tono : "");
+  /* cada línea: { id, qty } */
   // lo guardado en el navegador puede venir dañado o alterado: solo pasa lo que existe en PRODUCTS
-  const valid = (it) => it && Object.hasOwn(byId, it.id) && (!byId[it.id].tonos || toneName(byId[it.id], it.tono));
+  const valid = (it) => it && Object.hasOwn(byId, it.id);
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) {}
-  cart = (Array.isArray(cart) ? cart : []).filter(valid).map(it => ({ id:it.id, tono:byId[it.id].tonos ? it.tono : undefined, qty:Math.min(MAX, Math.max(1, it.qty | 0)) }));
+  cart = (Array.isArray(cart) ? cart : []).filter(valid).map(it => ({ id:it.id, qty:Math.min(MAX, Math.max(1, it.qty | 0)) }));
 
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch(e) {} };
   const totalQty = (c = cart) => c.reduce((s, it) => s + it.qty, 0);
   const totalCOP = (c = cart) => c.reduce((s, it) => s + byId[it.id].price * it.qty, 0);
-  const nameOf = (it) => byId[it.id].name + (it.tono ? `, tono ${toneName(byId[it.id], it.tono).toLowerCase()}` : "");
   const plural = (q) => `${q} ${q === 1 ? "producto" : "productos"}`;
 
   function buildMessage(c = cart){
-    const lines = c.map(it => `• ${it.qty} x ${nameOf(it)}: ${fmt(byId[it.id].price * it.qty)}`).join("\n");
+    const lines = c.map(it => `• ${it.qty} x ${byId[it.id].name}: ${fmt(byId[it.id].price * it.qty)}`).join("\n");
     return `Hola WellNen, quiero hacer este pedido:\n\n${lines}\n\n*Total: ${fmt(totalCOP(c))}*\nEnvío gratis y pago contra entrega\n\nNombre:\nCiudad:\nDirección:`;
   }
 
@@ -245,10 +210,10 @@ sheet.addEventListener("click", e => { if(e.target === sheet || e.target.closest
     emptyEl.hidden = cart.length > 0;
     footEl.hidden = !cart.length;
     itemsEl.innerHTML = cart.map(it => {
-      const p = byId[it.id], n = nameOf(it);
-      return `<div class="cart__row" data-key="${keyOf(it)}">
+      const p = byId[it.id], n = p.name;
+      return `<div class="cart__row" data-id="${it.id}">
         <div class="cart__thumb"><img src="${DIR}${p.img}-s.webp" alt="" width="${p.w}" height="820" /></div>
-        <p class="cart__name">${p.name}${it.tono ? `<span class="cart__unit">Tono ${toneName(p, it.tono).toLowerCase()}</span>` : ""}<span class="cart__unit">${fmt(p.price)} cada uno</span></p>
+        <p class="cart__name">${p.name}<span class="cart__unit">${fmt(p.price)} cada uno</span></p>
         <button class="cart__del" type="button" data-act="del" aria-label="Quitar ${n}">Quitar</button>
         <div class="cart__qty">
           <button class="cart__qbtn" type="button" data-act="dec" aria-label="Quitar uno de ${n}">−</button>
@@ -273,16 +238,14 @@ sheet.addEventListener("click", e => { if(e.target === sheet || e.target.closest
 
     // el chat de «Pides en tres pasos» muestra el pedido real, o un ejemplo si está vacío
     $("#chatCap").textContent = q ? "Así nos va a llegar tu pedido" : "Así nos llega un pedido";
-    $("#chatMsg").textContent = buildMessage(q ? cart : [{ id:"omega3", qty:1 }, { id:"cubre-canas", tono:"castano-oscuro", qty:1 }]).replaceAll("*", "");
+    $("#chatMsg").textContent = buildMessage(q ? cart : [{ id:"omega3", qty:1 }, { id:"dcapilar", qty:1 }]).replaceAll("*", "");
     save();
   }
 
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-add]"); if(!b) return;
-    const p = byId[b.dataset.add], tono = p.tonos ? toneNow() : undefined;
-    if(p.tonos && !tono) return askTone();
-    const it = { id:p.id, tono, qty:1 }, ex = cart.find(c => keyOf(c) === keyOf(it));
-    if(ex) ex.qty = Math.min(MAX, ex.qty + 1); else cart.push(it);
+    const p = byId[b.dataset.add], ex = cart.find(c => c.id === p.id);
+    if(ex) ex.qty = Math.min(MAX, ex.qty + 1); else cart.push({ id:p.id, qty:1 });
     render(true);
     const label = b.querySelector("span");
     label.dataset.t ||= label.textContent;
@@ -290,17 +253,17 @@ sheet.addEventListener("click", e => { if(e.target === sheet || e.target.closest
     clearTimeout(b._t);
     b._t = setTimeout(() => { label.textContent = label.dataset.t; b.classList.remove("is-done"); }, 1600);
     if(sheet.open) sheet.close();
-    toast(`${nameOf(it)}: agregado`);
+    toast(`${p.name}: agregado`);
   });
 
   itemsEl.addEventListener("click", e => {
     const act = e.target.closest("[data-act]")?.dataset.act; if(!act) return;
-    const key = e.target.closest(".cart__row").dataset.key, it = cart.find(c => keyOf(c) === key); if(!it) return;
+    const id = e.target.closest(".cart__row").dataset.id, it = cart.find(c => c.id === id); if(!it) return;
     if(act === "inc") it.qty = Math.min(MAX, it.qty + 1); else if(act === "dec") it.qty--;
     if(act === "del" || it.qty <= 0) cart = cart.filter(c => c !== it);
     render();
     // el listado se vuelve a dibujar: se devuelve el foco al mismo botón
-    const row = $$(".cart__row", itemsEl).find(r => r.dataset.key === key);
+    const row = $$(".cart__row", itemsEl).find(r => r.dataset.id === id);
     (row ? $(`[data-act=${act}]`, row) : closeBtn).focus();
   });
 
