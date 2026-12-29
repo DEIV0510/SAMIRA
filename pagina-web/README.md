@@ -16,6 +16,15 @@ HTML, CSS y JS puros: se abre con doble clic en `index.html` (o `node server.js`
   Un cambio de precio aquí se ve en toda la página y en el mensaje de WhatsApp.
   La imagen que sale al compartir el enlace (`assets/brand/compartir.jpg`) también muestra precios: hay que rehacerla.
 
+- `ELIGE`: productos de «Hoy quiero cuidar…» y su orden. El dato `elige` de cada producto termina la frase.
+- `OPINIONES`: opiniones reales de clientes, con su permiso. La sección no se ve mientras la lista esté vacía.
+- `SUGERIR`: productos que se ofrecen dentro del pedido.
+
+Si cambia un precio, cámbialo también en la lista `<noscript>` de `index.html` (la leen algunos buscadores).
+
+Enlaces por red: `/?de=instagram`, `/?de=facebook`, `/?de=tiktok` o `/?de=whatsapp`. El mensaje de WhatsApp del cliente
+dice dónde vio la tienda. No se guarda nada.
+
 Los textos del dúo de niacinamida, del shampoo, los pasos y las preguntas frecuentes están en `index.html`.
 
 ## Agregar un suplemento

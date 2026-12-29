@@ -22,31 +22,34 @@ const CONFIG = {
    corto:   nombre para la etiqueta de la repisa
    desc:    descripción para Google (los suplementos usan «para»)
    para:    frase de la tarjeta       detalle: puntos de «Ver detalles»
-   aviso:   advertencia obligatoria   fondo: color suave de la tarjeta */
+   aviso:   advertencia obligatoria   fondo: color suave de la tarjeta
+   elige:   termina la frase «Hoy quiero cuidar…» (los productos de esa sección están en ELIGE) */
 const PRODUCTS = [
-  { id:"omega3", tipo:"suplemento", img:"omega3", w:414, fondo:"#F2E6C3", name:"Omega 3", corto:"Omega 3",
+  { id:"omega3", tipo:"suplemento", img:"omega3", w:414, fondo:"#F2E6C3", name:"Omega 3", corto:"Omega 3", elige:"mi corazón",
     para:"Grasas buenas para el funcionamiento normal de tu corazón, tu cerebro y tu vista.",
     detalle:[
       "Tu cuerpo casi no hace omega 3: te llega con lo que comes, como salmón, sardina, atún, chía o nueces.",
       "Si en tu semana casi no hay de eso, te ayuda a complementar tu alimentación.",
     ], price:69000, oldPrice:80000 },
-  { id:"magnesio-potasio", tipo:"suplemento", img:"magnesio-potasio", w:452, fondo:"#D8E3EE", name:"Magnesio y Potasio 5 en 1", corto:"Magnesio y Potasio",
+  { id:"magnesio-potasio", tipo:"suplemento", img:"magnesio-potasio", w:452, fondo:"#D8E3EE", name:"Magnesio y Potasio 5 en 1", corto:"Magnesio y Potasio", elige:"mis músculos",
     para:"Ayuda al funcionamiento normal de tus músculos y tus nervios.",
     detalle:[
       "Tres formas de magnesio: citrato, glicinato y cloruro.",
       "Dos formas de potasio: citrato y cloruro.",
       "Tu cuerpo usa magnesio en más de 300 procesos, todos los días.",
     ], aviso:"¿Enfermedad renal o tomas medicamentos? Consulta antes de consumir potasio.", price:69000, oldPrice:80000 },
-  { id:"calcio-d3", tipo:"suplemento", img:"calcio-d3", w:455, fondo:"#CFE0EA", name:"Calcio y vitamina D3", corto:"Calcio y D3",
+  { id:"calcio-d3", tipo:"suplemento", img:"calcio-d3", w:455, fondo:"#CFE0EA", name:"Calcio y vitamina D3", corto:"Calcio y D3", elige:"mis huesos",
     para:"Calcio para tus huesos y dientes, con la vitamina que ayuda a absorberlo.",
     detalle:[
       "El calcio forma parte de tus huesos y dientes.",
       "La vitamina D3 ayuda a tu cuerpo a absorber el calcio.",
       "Súmale movimiento y comida variada.",
     ], price:69000, oldPrice:80000 },
-  { id:"dcapilar", tipo:"cabello", img:"dcapilar", w:253, name:"Shampoo D'Capilar 500 ml", corto:"Shampoo D'Capilar",
+  { id:"dcapilar", tipo:"cabello", img:"dcapilar", w:253, fondo:"#EBD5BE", name:"Shampoo D'Capilar 500 ml", corto:"Shampoo D'Capilar", elige:"mi pelo",
+    para:"Lava y cuida tu cabello con cebolla, romero y biotina. Sin sal ni parabenos.",
     desc:"Shampoo de 500 ml con cebolla, romero y biotina, sin sal ni parabenos.", price:59900 },
-  { id:"niacinamida", tipo:"piel", img:"duo-niacinamida", w:552, nuevo:true, name:"Dúo de niacinamida Serum 10", corto:"Dúo niacinamida",
+  { id:"niacinamida", tipo:"piel", img:"duo-niacinamida", w:552, nuevo:true, fondo:"#E4D8EF", name:"Dúo de niacinamida Serum 10", corto:"Dúo niacinamida", elige:"mi cara",
+    para:"Limpiador y sérum. Con constancia, ayuda a que el tono de tu piel se vea más parejo.",
     desc:"Limpiador facial de 110 g y sérum de 30 ml con niacinamida.", price:74900 },
   { id:"resveratrol", tipo:"suplemento", img:"resveratrol", w:436, fondo:"#E4D8EC", name:"Resveratrol 1000 mg", corto:"Resveratrol",
     para:"Con extracto de uva y vino tinto, colágeno y vitamina C.",
@@ -62,6 +65,18 @@ const PRODUCTS = [
     ], price:69000, oldPrice:80000 },
 ];
 
+/* Opiniones REALES de clientes que ya recibieron su pedido y dieron permiso. La sección aparece sola con la primera.
+   No inventes ni corrijas lo que dijeron. Ejemplo de una línea:
+   { nombre:"Nombre", ciudad:"Ciudad", producto:"omega3", texto:"Lo que escribió", fecha:"enero de 2027" }, */
+const OPINIONES = [
+];
+
+/* Respuestas de «Hoy quiero cuidar…», en orden. Cada producto de esta lista necesita su dato «elige» */
+const ELIGE = ["omega3", "niacinamida", "calcio-d3", "dcapilar", "magnesio-potasio"];
+
+/* Productos que se ofrecen dentro del pedido, en este orden: sale el primero que no esté agregado */
+const SUGERIR = ["niacinamida", "dcapilar", "omega3"];
+
 /* -------------------------------------------------------------
    2) Utilidades
    ------------------------------------------------------------- */
@@ -69,7 +84,12 @@ const $  = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
 const fmt = (n) => "$" + Number(n).toLocaleString("es-CO");
-const waLink = (msg) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+/* enlaces de las redes: wellnen.vercel.app/?de=instagram (o facebook, tiktok, whatsapp).
+   El mensaje de WhatsApp dice de dónde viene la persona; ella lo ve y lo puede borrar. No se guarda nada. */
+const RED = new Map([["instagram","Instagram"], ["facebook","Facebook"], ["tiktok","TikTok"], ["whatsapp","WhatsApp"]]).get(new URLSearchParams(location.search).get("de"));
+const conRed = (msg) => RED ? msg.replace("Hola WellNen, ", `Hola WellNen, los vi en ${RED} y `) : msg;
+const waLink = (msg) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(conRed(msg))}`;
+const LEYENDA = "Este producto es un suplemento dietario, no es un medicamento y no suple una alimentación equilibrada.";
 const DIR = "assets/products/";
 /* foto pequeña en pantallas normales, grande en pantallas de alta resolución */
 const foto = (img, w, alt = "", extra = "") => `<img src="${DIR}${img}-s.webp" srcset="${DIR}${img}-s.webp 1x, ${DIR}${img}.webp 2x" alt="${alt}" width="${w}" height="820" decoding="async" ${extra}/>`;
@@ -95,12 +115,53 @@ $("#suppGrid").innerHTML = PRODUCTS.filter(p => p.tipo === "suplemento").map(p =
       <p class="card__para">${p.para}</p>
       ${p.aviso ? `<p class="card__aviso">${p.aviso}</p>` : ""}
       <p class="card__price"><strong>${fmt(p.price)}</strong>${p.oldPrice ? ` <s><span class="sr">Antes </span>${fmt(p.oldPrice)}</s>` : ""}</p>
+      <p class="card__envio">Envío gratis. Pagas al recibir.</p>
       <div class="card__ctas">
         <button class="btn btn--primary" type="button" data-add="${p.id}" aria-label="Agregar ${p.name} al pedido"><span>Agregar</span></button>
         <button class="link" type="button" data-sheet="${p.id}" aria-label="Ver detalles de ${p.name}">Ver detalles</button>
       </div>
     </div>
   </article>`).join("");
+
+/* «Hoy quiero cuidar…»: cada respuesta muestra un solo producto */
+(function elige(){
+  const lista = ELIGE.map(id => byId[id]);
+  const ops = $("#eligeOps"), res = $("#eligeRes");
+  ops.innerHTML = lista.map(p => `<button class="elige__op" type="button" data-elige="${p.id}" aria-pressed="false"><span>${p.elige}</span></button>`).join("");
+  function mostrar(id){
+    const p = byId[id], sup = p.tipo === "suplemento";
+    $$(".elige__op", ops).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.elige === id)));
+    res.style.setProperty("--fondo", p.fondo);
+    res.innerHTML = `<div class="elige__ficha">
+      <div class="elige__img">${foto(p.img, p.w)}</div>
+      <div class="elige__txt">
+        <h3 class="elige__name">${p.name}</h3>
+        <p class="elige__para">${p.para}</p>
+        ${p.aviso ? `<p class="card__aviso">${p.aviso}</p>` : ""}
+        <p class="card__price"><strong>${fmt(p.price)}</strong>${p.oldPrice ? ` <s><span class="sr">Antes </span>${fmt(p.oldPrice)}</s>` : ""}</p>
+        <p class="card__envio">Envío gratis. Pagas al recibir.</p>
+        <div class="card__ctas">
+          <button class="btn btn--primary" type="button" data-add="${p.id}" aria-label="Agregar ${p.name} al pedido"><span>Agregar al pedido</span></button>
+          ${sup ? `<button class="link" type="button" data-sheet="${p.id}">Ver detalles</button>` : `<a class="link elige__ver" href="#${p.id}">Ver detalles</a>`}
+        </div>
+        ${sup ? `<p class="elige__ley">${LEYENDA}</p>` : ""}
+      </div></div>`;
+  }
+  ops.addEventListener("click", e => { const b = e.target.closest("[data-elige]"); if(b) mostrar(b.dataset.elige); });
+  mostrar(lista[0].id);
+})();
+
+/* opiniones: se escriben como texto, nunca como HTML */
+if(OPINIONES.length){
+  $("#opinaLista").append(...OPINIONES.map(o => {
+    const li = document.createElement("li"), q = document.createElement("blockquote"), pie = document.createElement("p");
+    q.textContent = o.texto;
+    pie.textContent = [`${o.nombre}, ${o.ciudad}`, byId[o.producto]?.name, o.fecha].filter(Boolean).join(" · ");
+    li.append(q, pie);
+    return li;
+  }));
+  $("#opiniones").hidden = false;
+}
 
 /* la política de seguridad (vercel.json) no permite style="…" en el HTML: los colores se ponen desde aquí */
 $$(".shelf__item").forEach((el, i) => el.style.setProperty("--i", i));
@@ -132,7 +193,9 @@ $("#year").textContent = new Date().getFullYear();
     { "@type":"OnlineStore", name:"WellNen", url:CONFIG.sitio, logo:abs("assets/brand/favicon.png"), sameAs:Object.values(CONFIG.redes),
       contactPoint:{ "@type":"ContactPoint", telephone:"+" + CONFIG.whatsapp, contactType:"customer service", areaServed:"CO", availableLanguage:"es" } },
     ...PRODUCTS.map(p => ({ "@type":"Product", name:p.name, description:p.desc || p.para, image:abs(`${DIR}${p.img}.webp`),
-      offers:{ "@type":"Offer", price:p.price, priceCurrency:"COP", url:abs(`#${p.tipo === "suplemento" ? "p-" + p.id : p.id}`) } })),
+      offers:{ "@type":"Offer", price:p.price, priceCurrency:"COP", availability:"https://schema.org/InStock",
+        shippingDetails:{ "@type":"OfferShippingDetails", shippingRate:{ "@type":"MonetaryAmount", value:0, currency:"COP" }, shippingDestination:{ "@type":"DefinedRegion", addressCountry:"CO" } },
+        url:abs(`#${p.tipo === "suplemento" ? "p-" + p.id : p.id}`) } })),
   ] });
   document.head.append(s);
 })();
@@ -145,8 +208,15 @@ const onScroll = () => header.classList.toggle("is-scrolled", scrollY > 8);
 addEventListener("scroll", onScroll, { passive:true });
 onScroll();
 
-/* el botón flotante de WhatsApp aparece después de la portada, que ya tiene el suyo */
-new IntersectionObserver(([e]) => document.body.classList.toggle("in-hero", e.isIntersecting), { rootMargin:"-120px 0px 0px" }).observe($(".hero"));
+/* el botón flotante de WhatsApp aparece después de la portada y de «Hoy quiero cuidar…», que ya tienen el suyo */
+(function flotante(){
+  const vistas = new Set();
+  const o = new IntersectionObserver(es => {
+    es.forEach(e => vistas[e.isIntersecting ? "add" : "delete"](e.target));
+    document.body.classList.toggle("in-hero", vistas.size > 0);
+  }, { rootMargin:"-120px 0px 0px" });
+  [$(".hero"), $("#elige")].forEach(el => o.observe(el));
+})();
 
 function setMenu(open){
   nav.classList.toggle("is-open", open);
@@ -173,12 +243,16 @@ document.addEventListener("click", e => {
       <h2 class="sheet__name" id="sheetName">${p.name}</h2>
       <p class="sheet__para">${p.para}</p>
       <ul class="sheet__list">${p.detalle.map(d => `<li>${icono("check")}<span>${d}</span></li>`).join("")}</ul>
-      <p class="sheet__aviso">${p.aviso ? p.aviso + " " : ""}Este producto no es un medicamento.</p>
+      <p class="sheet__aviso">${p.aviso ? p.aviso + " " : ""}${LEYENDA}</p>
       <p class="price"><strong>${fmt(p.price)}</strong> <span>${p.oldPrice ? `<s>Antes ${fmt(p.oldPrice)}</s><br />` : ""}envío gratis</span></p>
       <div class="buy__ctas">
         <button class="btn btn--primary" type="button" data-add="${p.id}"><span>Agregar al pedido</span></button>
         <a class="btn btn--line" href="${waLink(`Hola WellNen, quiero pedir ${p.name} (${fmt(p.price)}). Mi ciudad es: `)}" target="_blank" rel="noopener noreferrer">${icono("wa")} Pedir por WhatsApp</a>
       </div>
+      <ul class="promesa">
+        <li>${icono("check")}<span>Hoy no pagas nada: pagas cuando te llega</span></li>
+        <li>${icono("check")}<span>¿Llegó dañado? <a href="condiciones.html#garantia">Tienes garantía</a></span></li>
+      </ul>
     </div>`;
   $(".sheet__img", sheet).style.setProperty("--fondo", p.fondo);
   sheet.showModal();
@@ -210,7 +284,7 @@ sheet.addEventListener("click", e => { if(e.target === sheet || e.target.closest
 
   function buildMessage(c = cart){
     const lines = c.map(it => `• ${it.qty} x ${byId[it.id].name}: ${fmt(byId[it.id].price * it.qty)}`).join("\n");
-    return `Hola WellNen, quiero hacer este pedido:\n\n${lines}\n\n*Total: ${fmt(totalCOP(c))}*\nEnvío gratis y pago contra entrega\n\nNombre:\nCiudad:\nDirección:`;
+    return `Hola WellNen, quiero hacer este pedido:\n\n${lines}\n\n*Total: ${fmt(totalCOP(c))}*\nEnvío gratis y pago contra entrega\n\nNombre:\nCiudad y barrio:\nDirección:`;
   }
 
   function render(bump){
@@ -230,6 +304,13 @@ sheet.addEventListener("click", e => { if(e.target === sheet || e.target.closest
         <span class="cart__sub">${fmt(p.price * it.qty)}</span>
       </div>`;
     }).join("");
+    const mas = byId[SUGERIR.find(id => !cart.some(it => it.id === id))];
+    if(cart.length && mas) itemsEl.insertAdjacentHTML("beforeend", `<div class="cart__mas">
+      <p class="cart__mas-t">¿Agregas algo más?</p>
+      <div class="cart__thumb"><img src="${DIR}${mas.img}-s.webp" alt="" width="${mas.w}" height="820" /></div>
+      <p class="cart__name">${mas.name}<span class="cart__unit">${fmt(mas.price)}, envío gratis</span></p>
+      <button class="btn btn--line" type="button" data-add="${mas.id}" aria-label="Agregar ${mas.name} al pedido"><span>Agregar</span></button>
+    </div>`);
 
     const q = totalQty();
     totalEl.textContent = fmt(totalCOP());
@@ -245,13 +326,13 @@ sheet.addEventListener("click", e => { if(e.target === sheet || e.target.closest
 
     // el chat de «Pides en tres pasos» muestra el pedido real, o un ejemplo si está vacío
     $("#chatCap").textContent = q ? "Así nos va a llegar tu pedido" : "Así nos llega un pedido";
-    $("#chatMsg").textContent = buildMessage(q ? cart : [{ id:"omega3", qty:1 }, { id:"dcapilar", qty:1 }]).replaceAll("*", "");
+    $("#chatMsg").textContent = conRed(buildMessage(q ? cart : [{ id:"omega3", qty:1 }, { id:"dcapilar", qty:1 }])).replaceAll("*", "");
     save();
   }
 
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-add]"); if(!b) return;
-    const p = byId[b.dataset.add], ex = cart.find(c => c.id === p.id);
+    const p = byId[b.dataset.add], ex = cart.find(c => c.id === p.id), dentro = itemsEl.contains(b);
     if(ex) ex.qty = Math.min(MAX, ex.qty + 1); else cart.push({ id:p.id, qty:1 });
     render(true);
     const label = b.querySelector("span");
@@ -260,6 +341,7 @@ sheet.addEventListener("click", e => { if(e.target === sheet || e.target.closest
     clearTimeout(b._t);
     b._t = setTimeout(() => { label.textContent = label.dataset.t; b.classList.remove("is-done"); }, 1600);
     if(sheet.open) sheet.close();
+    if(dentro) return closeBtn.focus(); // agregado desde el propio pedido: la lista se volvió a dibujar
     toast(`${p.name}: agregado`);
   });
 

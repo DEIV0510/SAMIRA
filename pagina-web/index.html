@@ -89,9 +89,36 @@
         </div>
       </div>
     </div>
-    <noscript><p class="wrap nojs">Tu navegador no deja mostrar los productos. <a href="https://wa.me/573145093256">Pídenos el catálogo por WhatsApp</a>.</p></noscript>
+    <!-- para navegadores y buscadores que no leen script.js: si cambia un precio, cámbialo también aquí -->
+    <noscript>
+      <div class="wrap nojs">
+        <p>Nuestros productos, con envío gratis a toda Colombia y pago al recibir:</p>
+        <ul>
+          <li>Omega 3: $69.000</li>
+          <li>Magnesio y Potasio 5 en 1: $69.000</li>
+          <li>Calcio y vitamina D3: $69.000</li>
+          <li>Resveratrol 1000 mg: $69.000</li>
+          <li>NAD+ y Resveratrol: $69.000</li>
+          <li>Shampoo D'Capilar 500 ml: $59.900</li>
+          <li>Dúo de niacinamida Serum 10: $74.900</li>
+        </ul>
+        <p><a href="https://wa.me/573145093256">Pídelos por WhatsApp: 314 509 3256</a></p>
+      </div>
+    </noscript>
     <div class="shelf" id="shelf" role="region" aria-label="Todos los productos" tabindex="0">
       <ul class="shelf__row" id="shelfRow"></ul>
+    </div>
+  </section>
+
+  <!-- ELIGE: una pregunta que lleva al producto (sale de «elige» en PRODUCTS, script.js) -->
+  <section class="elige" id="elige">
+    <div class="wrap elige__in">
+      <div class="elige__pide">
+        <h2 class="elige__q" id="eligeQ">Hoy quiero cuidar</h2>
+        <div class="elige__ops" id="eligeOps" role="group" aria-labelledby="eligeQ"></div>
+        <p class="elige__duda">¿Aún no sabes? <a data-wa="Hola WellNen, quiero que me ayuden a elegir un producto." href="https://wa.me/573145093256">Cuéntanos qué buscas</a></p>
+      </div>
+      <div class="elige__res" id="eligeRes" aria-live="polite"></div>
     </div>
   </section>
 
@@ -103,7 +130,7 @@
         <p class="supps__price"><strong data-precio="omega3">$69.000</strong> <span>cada uno<br /><s>Antes <span data-antes="omega3">$80.000</span></s></span></p>
       </div>
       <div class="supps__grid" id="suppGrid"></div>
-      <p class="legal">Estos productos no son medicamentos.</p>
+      <p class="legal">Estos productos son suplementos dietarios, no son medicamentos y no suplen una alimentación equilibrada.</p>
     </div>
   </section>
 
@@ -125,6 +152,11 @@
             <button class="btn btn--primary" type="button" data-add="niacinamida"><span>Agregar al pedido</span></button>
             <a class="btn btn--line" data-wa="Hola WellNen, quiero pedir el dúo de niacinamida Serum 10. Mi ciudad es: " href="https://wa.me/573145093256"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Pedir por WhatsApp</a>
           </div>
+          <ul class="promesa">
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span>Envío gratis a toda Colombia</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span>Hoy no pagas nada: pagas cuando te llega</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span>¿Llegó dañado? <a href="condiciones.html#garantia">Tienes garantía</a></span></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -150,8 +182,21 @@
             <button class="btn btn--primary" type="button" data-add="dcapilar"><span>Agregar al pedido</span></button>
             <a class="btn btn--line" data-wa="Hola WellNen, quiero pedir el shampoo D'Capilar de 500 ml. Mi ciudad es: " href="https://wa.me/573145093256"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Pedir por WhatsApp</a>
           </div>
+          <ul class="promesa">
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span>Envío gratis a toda Colombia</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span>Hoy no pagas nada: pagas cuando te llega</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span>¿Llegó dañado? <a href="condiciones.html#garantia">Tienes garantía</a></span></li>
+          </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- OPINIONES: no se ve hasta que haya opiniones reales en OPINIONES (script.js) -->
+  <section class="opina" id="opiniones" hidden>
+    <div class="wrap opina__in">
+      <h2 class="title">Lo que cuentan quienes ya lo recibieron</h2>
+      <ul class="opina__lista" id="opinaLista"></ul>
     </div>
   </section>
 
@@ -270,6 +315,7 @@
       <a href="#como-pedir">Cómo pedir</a>
       <a href="#preguntas">Preguntas frecuentes</a>
       <a data-wa="Hola WellNen, quiero hacer un pedido." href="https://wa.me/573145093256">WhatsApp 314 509 3256</a>
+      <a data-wa="Hola WellNen, quiero contarles cómo me fue con mi pedido: " href="https://wa.me/573145093256">¿Ya te llegó? Danos tu opinión</a>
     </div>
     <nav class="footer__nav" aria-label="Información legal">
       <p class="footer__h">Tu compra</p>
@@ -311,9 +357,10 @@
       <a class="btn btn--line" href="#suplementos" id="cartBrowse">Ver productos</a>
     </div>
     <div class="cart__foot" id="cartFoot" hidden>
-      <div class="cart__total"><span>Total</span><strong id="cartTotal">$0</strong></div>
+      <div class="cart__envio"><span>Envío a toda Colombia</span><strong>Gratis</strong></div>
+      <div class="cart__total"><span>Pagas al recibir</span><strong id="cartTotal">$0</strong></div>
       <a class="btn btn--primary btn--block" id="cartCheckout" href="#" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Enviar pedido por WhatsApp</a>
-      <p class="cart__note">Envío gratis. Pagas cuando te llega.</p>
+      <p class="cart__note"><strong>Hoy no pagas nada.</strong> Te confirmamos por WhatsApp antes de enviarlo.</p>
       <p class="cart__note">Al enviar el pedido aceptas las <a href="condiciones.html" target="_blank">condiciones de compra</a> y el <a href="privacidad.html" target="_blank">tratamiento de tus datos</a>.</p>
     </div>
   </aside>

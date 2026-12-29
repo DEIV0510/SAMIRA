@@ -48,6 +48,7 @@ main:focus{ outline:0; }
 .sr{ position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .iconos{ position:absolute; }
 .nojs{ margin-top:28px; font-size:1.1rem; }
+.nojs ul{ margin-block:12px; }
 .nojs a, .faq a, .calma a, .cart__note a, .doc__txt a{ text-decoration:underline; text-underline-offset:3px; color:var(--bosque); font-weight:600; }
 .skip{ position:fixed; left:12px; top:-80px; z-index:500; padding:14px 20px; background:var(--bosque); color:var(--marfil); border-radius:8px; }
 .skip:focus{ top:12px; }
@@ -156,6 +157,34 @@ html.js .shelf__bottles{ opacity:0; }
 html.is-loaded .shelf__bottles{ animation:acomodar .55s calc(var(--i) * 55ms) var(--ease) both; }
 @keyframes acomodar{ from{ opacity:0; transform:translateY(-26px); } to{ opacity:1; transform:none; } }
 
+/* ---------- Elige: «Hoy quiero cuidar…» ---------- */
+.elige{ padding-block:clamp(52px, 7vw, 92px) 0; }
+.elige__in{ display:grid; grid-template-columns:1fr 1.2fr; align-items:center; gap:32px clamp(32px, 5vw, 72px); }
+.elige__q{ font:700 clamp(1.15rem, 1.7vw, 1.4rem)/1.2 var(--f-sans); color:var(--texto-2); }
+.elige__ops{ display:grid; justify-items:start; gap:2px; margin-top:10px; }
+.elige__op{ min-height:52px; text-align:left; font:800 clamp(2rem, 3.9vw, 3.1rem)/1.12 var(--f-sans); letter-spacing:-.035em; color:var(--bosque); }
+/* el resaltador lima de los videos marca la respuesta */
+.elige__op span{ padding:.02em .16em .08em; margin-left:-.16em; border-radius:.14em; background:linear-gradient(var(--lima), var(--lima)) 0 0 / 0 100% no-repeat; transition:background-size .28s var(--ease); -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.elige__op[aria-pressed="true"] span{ background-size:100% 100%; }
+@media (hover:hover){ .elige__op[aria-pressed="false"]:hover span{ background-size:100% .1em; background-position:0 92%; } }
+.elige__duda{ margin-top:20px; color:var(--texto-2); }
+.elige__duda a, .promesa a{ text-decoration:underline; text-underline-offset:3px; color:var(--bosque); font-weight:600; }
+.elige__res{ border-radius:18px; background:var(--fondo); transition:background-color .3s; min-height:440px; display:grid; }
+.elige__ficha{ display:grid; grid-template-columns:.8fr 1fr; align-items:center; animation:ficha .3s var(--ease); }
+@keyframes ficha{ from{ opacity:0; transform:translateY(10px); } }
+.elige__img{ display:grid; place-items:center; padding:28px 8px 28px 24px; }
+.elige__img img{ width:auto; max-width:100%; height:min(330px, 28vw); object-fit:contain; filter:drop-shadow(0 16px 14px rgba(23,48,31,.24)); }
+.elige__txt{ padding:30px 30px 26px 16px; }
+.elige__name{ font:800 clamp(1.45rem, 2.1vw, 1.9rem)/1.1 var(--f-sans); letter-spacing:-.03em; color:var(--bosque); text-wrap:balance; }
+.elige__para{ margin-top:10px; line-height:1.5; }
+.elige__ver{ display:inline-flex; align-items:center; justify-content:center; }
+.elige__ley{ margin-top:10px; font-size:.84rem; line-height:1.4; color:#3E433F; }
+
+/* lo que quita el miedo a comprar, junto al botón */
+.promesa{ display:grid; gap:8px; margin-top:20px; }
+.promesa li{ display:flex; gap:10px; line-height:1.45; }
+.promesa .ico{ margin-top:2px; color:var(--salvia); }
+
 /* ---------- Suplementos ---------- */
 .supps{ padding-block:var(--bloque); }
 .supps__head{ display:flex; align-items:flex-end; justify-content:space-between; gap:20px 48px; flex-wrap:wrap; margin-bottom:clamp(26px, 3.4vw, 44px); }
@@ -174,6 +203,7 @@ html.is-loaded .shelf__bottles{ animation:acomodar .55s calc(var(--i) * 55ms) va
 .card__price{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin-top:auto; padding-top:18px; }
 .card__price strong{ font:800 1.75rem/1 var(--f-sans); letter-spacing:-.03em; color:var(--bosque); }
 .card__price s{ color:var(--texto-2); }
+.card__envio{ margin-top:6px; font:600 .88rem/1.4 var(--f-alt); color:var(--bosque); }
 .card__ctas{ display:flex; align-items:center; flex-wrap:wrap; gap:8px 20px; margin-top:14px; }
 .legal{ margin-top:20px; font-size:.95rem; color:var(--texto-2); }
 @media (min-width: 861px){
@@ -207,6 +237,13 @@ html.is-loaded .shelf__bottles{ animation:acomodar .55s calc(var(--i) * 55ms) va
 .dcap__list div{ display:grid; grid-template-columns:104px 1fr; align-items:baseline; gap:12px; padding-top:12px; border-top:1.5px solid rgba(31,61,46,.28); }
 .dcap__list dt{ font:700 1rem/1.4 var(--f-alt); color:var(--bosque); }
 .dcap__list dd{ font-size:1.12rem; line-height:1.4; }
+
+/* ---------- Opiniones (solo si hay opiniones reales) ---------- */
+.opina__in{ padding-block:var(--bloque); }
+.opina__lista{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:32px clamp(24px, 4vw, 56px); margin-top:clamp(28px, 3.4vw, 44px); }
+.opina__lista li{ padding-top:18px; border-top:3px solid var(--lima); }
+.opina__lista blockquote{ margin:0; font:600 1.15rem/1.5 var(--f-sans); color:var(--bosque); overflow-wrap:anywhere; }
+.opina__lista p{ margin-top:12px; font:600 .9rem/1.4 var(--f-alt); color:var(--texto-2); }
 
 /* ---------- Cómo pedir ---------- */
 .steps{ background:var(--bosque); color:var(--marfil); }
@@ -343,9 +380,15 @@ body.in-hero .wa-float, body.menu-open .wa-float, body.cart-open .wa-float, body
 .cart__qbtn:hover{ background:var(--beige); }
 .cart__qn{ position:relative; min-width:26px; text-align:center; font:700 1rem/1 var(--f-alt); }
 .cart__sub{ justify-self:end; font:800 1.08rem/1 var(--f-sans); color:var(--bosque); }
+.cart__mas{ display:grid; grid-template-columns:68px 1fr auto; gap:10px 14px; align-items:center; padding:18px 0; }
+.cart__mas-t{ grid-column:1 / -1; font:700 1rem/1.3 var(--f-alt); color:var(--bosque); }
+.cart__mas .cart__thumb{ grid-row:auto; padding:6px 0; }
+.cart__mas .btn{ min-height:46px; padding-inline:1em; font-size:.9rem; }
 .cart__empty{ flex:1; padding:28px 22px; }
 .cart__empty .btn{ margin-top:18px; }
 .cart__foot{ padding:18px 22px max(22px, env(safe-area-inset-bottom)); border-top:1.5px solid var(--linea); }
+.cart__envio{ display:flex; justify-content:space-between; margin-bottom:10px; font:600 .95rem/1.2 var(--f-alt); color:var(--texto-2); }
+.cart__envio strong{ color:var(--bosque); }
 .cart__total{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; }
 .cart__total span{ font:700 1.05rem/1 var(--f-alt); color:var(--bosque); }
 .cart__total strong{ font:800 1.8rem/1 var(--f-sans); letter-spacing:-.03em; color:var(--bosque); }
@@ -386,6 +429,17 @@ body.cart-open, body.menu-open{ overflow:hidden; }
   .card__img img{ height:auto; width:auto; max-height:216px; }
   .card__body{ padding:20px 18px 12px 16px; }
   .card__ctas{ flex-direction:column; align-items:stretch; gap:2px; }
+
+  /* en el celular las respuestas quedan en una nube corta y la ficha se ve sin bajar */
+  .elige__in{ grid-template-columns:1fr; gap:22px; }
+  .elige__ops{ display:flex; flex-wrap:wrap; gap:2px 22px; }
+  .elige__op{ min-height:48px; font-size:clamp(1.7rem, 7.6vw, 2.5rem); }
+  .elige__duda{ margin-top:12px; }
+  .elige__res{ min-height:0; }
+  .elige__ficha{ grid-template-columns:34% minmax(0, 1fr); }
+  .elige__img{ padding:20px 0 20px 14px; }
+  .elige__img img{ height:auto; max-height:236px; }
+  .elige__txt{ padding:22px 18px 16px 16px; }
 
   .dcap{ background:#F3E3D2; }
   .dcap__img{ position:static; width:100%; height:auto; aspect-ratio:1000/1200; -webkit-mask-image:none; mask-image:none; }
