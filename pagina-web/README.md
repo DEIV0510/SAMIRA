@@ -1,7 +1,7 @@
 # WellNen: tienda
 
-Página de **WellNen** con sus 6 productos: Omega 3, Magnesio y Potasio 5 en 1, Calcio y vitamina D3,
-Resveratrol, NAD+ y Resveratrol, y Shampoo D'Capilar.
+Página de **WellNen** con sus 7 productos: Omega 3, Magnesio y Potasio 5 en 1, Calcio y vitamina D3,
+Resveratrol, NAD+ y Resveratrol, Shampoo D'Capilar y Dúo de niacinamida Serum 10.
 El cliente arma su pedido y lo envía por WhatsApp con productos y total ya escritos.
 
 HTML, CSS y JS puros: se abre con doble clic en `index.html` (o `node server.js` → http://localhost:5200).
@@ -10,12 +10,13 @@ HTML, CSS y JS puros: se abre con doble clic en `index.html` (o `node server.js`
 - `CONFIG.whatsapp`: número (57 + número, sin espacios). Si cambia, cámbialo también en `index.html`,
   `condiciones.html`, `privacidad.html` y `404.html`.
 - `CONFIG.sitio`: dirección de la tienda. Si cambia, ajusta también `sitemap.xml`, `robots.txt` y los enlaces `canonical` y `og:`.
-- `CONFIG.instagram`: enlace de Instagram.
+- `CONFIG.redes`: enlaces de Instagram, Facebook y TikTok. Si cambian, cámbialos también en `condiciones.html`,
+  `privacidad.html` y `404.html`.
 - `PRODUCTS`: nombre, frases, foto, advertencias y **precios** (en pesos, sin puntos).
   Un cambio de precio aquí se ve en toda la página y en el mensaje de WhatsApp.
   La imagen que sale al compartir el enlace (`assets/brand/compartir.jpg`) también muestra precios: hay que rehacerla.
 
-Los textos del shampoo, los pasos y las preguntas frecuentes están en `index.html`.
+Los textos del dúo de niacinamida, del shampoo, los pasos y las preguntas frecuentes están en `index.html`.
 
 ## Agregar un suplemento
 1. Pon la foto sin fondo en `assets/products/`: `nombre.webp` (820 px de alto) y `nombre-s.webp` (460 px de alto).
@@ -44,6 +45,8 @@ Vercel publica esta carpeta (`pagina-web`); lo indica el `vercel.json` de la car
 - `robots.txt` y `sitemap.xml`: para que Google encuentre las páginas.
 - `assets/fonts/`: letras de la marca, con licencia SIL Open Font License 1.1.
 - `assets/brand/`: logos, sello de la pantalla de carga, favicon e imagen para compartir.
+- `assets/redes/`: portadas de los tres videos de la sección «Aprende a cuidarte con nosotros». Para cambiar un video,
+  reemplaza su portada (640 px de ancho) y su enlace en `index.html`.
 - `assets/products/`: frascos sin fondo y escena del shampoo.
   Las fotos `cubre-canas*` y `tono-*` son del kit cubre canas, retirado de la tienda el 28 de diciembre de 2026:
   se guardan por si vuelve y `../.vercelignore` evita que se publiquen.

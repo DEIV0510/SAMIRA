@@ -145,6 +145,7 @@ html.is-loaded .loader{ opacity:0; visibility:hidden; pointer-events:none; }
 .shelf__item--cabello img{ height:var(--h); }
 .shelf__tag{ position:relative; z-index:2; display:flex; flex-direction:column; justify-content:center; gap:3px; height:64px; margin:19px 6px 9px; padding:0 8px; border-radius:5px; background:var(--marfil); color:var(--bosque); text-align:center; transition:background-color .2s; }
 .shelf__tag span{ font:600 .82rem/1.15 var(--f-alt); }
+.shelf__nuevo{ position:absolute; left:50%; top:-17px; transform:translateX(-50%); padding:4px 10px; border-radius:20px; background:var(--lima); color:var(--bosque); font:700 .74rem/1 var(--f-alt); }
 .shelf__tag strong{ font:800 1.16rem/1 var(--f-sans); letter-spacing:-.02em; }
 @media (hover:hover){
   .shelf__item a:hover img{ transform:translateY(-10px); }
@@ -181,6 +182,19 @@ html.is-loaded .shelf__bottles{ animation:acomodar .55s calc(var(--i) * 55ms) va
   .card:nth-child(-n+2) .card__img img{ height:clamp(260px, 25vw, 326px); }
   .card:nth-child(-n+2) .card__body{ padding:32px 8px 28px 32px; }
 }
+
+/* ---------- Dúo de niacinamida ---------- */
+.duo{ background:linear-gradient(180deg, #F3EDF8 0%, #E4D8EF 100%); }
+.duo__in{ display:grid; grid-template-columns:1fr 1.1fr; align-items:center; gap:32px clamp(32px, 6vw, 96px); padding-block:clamp(56px, 7vw, 96px); }
+.duo__img{ position:relative; display:grid; place-items:center; }
+.duo__img::before{ content:""; position:absolute; left:50%; top:50%; width:min(500px, 100%); aspect-ratio:1; transform:translate(-50%, -50%); border-radius:50%; background:radial-gradient(circle, #FFFEFC 0%, rgba(255,254,252,0) 70%); }
+.duo__img img{ position:relative; width:min(380px, 62vw); filter:drop-shadow(0 18px 16px rgba(58,30,84,.26)); }
+.duo .lead, .duo .price span{ color:#3E3B42; }
+.duo__pasos{ counter-reset:paso; display:grid; gap:18px; margin-top:28px; }
+.duo__pasos li{ counter-increment:paso; position:relative; padding-left:58px; }
+.duo__pasos li::before{ content:counter(paso); position:absolute; left:0; top:2px; width:42px; height:42px; display:grid; place-items:center; border-radius:50%; background:var(--bosque); font:800 1.15rem/1 var(--f-sans); color:var(--lima); }
+.duo__pasos h3{ font:700 1.2rem/1.3 var(--f-sans); color:var(--bosque); }
+.duo__nota{ margin-block:24px 26px; padding-top:18px; max-width:48ch; border-top:1.5px solid rgba(31,61,46,.24); }
 
 /* ---------- Shampoo D'Capilar ---------- */
 /* la foto queda completa a la derecha; el fondo continúa su pared hacia la izquierda */
@@ -230,6 +244,19 @@ html.is-loaded .shelf__bottles{ animation:acomodar .55s calc(var(--i) * 55ms) va
 .faq details[open] summary::after{ transform:none; }
 .faq details p{ max-width:62ch; padding-bottom:22px; color:var(--texto-2); }
 
+/* ---------- Redes ---------- */
+.redes{ background:var(--beige); }
+.redes__in{ display:grid; grid-template-columns:1fr 1.35fr; align-items:center; gap:36px clamp(32px, 5vw, 80px); padding-block:clamp(56px, 7vw, 96px); }
+.redes__ctas{ display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+.redes__ctas .btn{ padding-inline:1.1em; }
+.redes__lista{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+.red{ display:flex; flex-direction:column; height:100%; overflow:hidden; border-radius:14px; background:var(--marfil); }
+.red img{ width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 22%; transition:transform .4s var(--ease); }
+.red__pie{ position:relative; z-index:1; display:flex; flex-direction:column; flex:1; justify-content:space-between; gap:10px; padding:14px 16px 16px; background:var(--marfil); color:var(--bosque); }
+.red__pie strong{ font:700 1.02rem/1.3 var(--f-sans); text-wrap:balance; }
+.red__pie span{ display:flex; align-items:center; gap:.5em; font:600 .88rem/1.2 var(--f-alt); }
+@media (hover:hover){ .red:hover img{ transform:scale(1.03); } .red:hover .red__pie span{ text-decoration:underline; text-underline-offset:4px; } }
+
 /* ---------- Contacto ---------- */
 .cta{ position:relative; overflow:hidden; background:var(--bosque); color:var(--marfil); }
 /* la banda de la N del logo */
@@ -245,6 +272,9 @@ html.is-loaded .shelf__bottles{ animation:acomodar .55s calc(var(--i) * 55ms) va
 .footer{ background:var(--bosque-hondo); color:rgba(248,246,237,.88); }
 .footer__in{ display:grid; grid-template-columns:1.5fr 1fr 1fr 1.25fr; gap:32px; padding-block:56px 36px; }
 .footer__brand img{ width:min(260px, 70vw); }
+.footer__redes{ display:flex; flex-wrap:wrap; gap:4px 22px; margin-top:22px; }
+.footer__redes a{ display:inline-flex; align-items:center; gap:.5em; min-height:44px; font:600 .95rem/1 var(--f-alt); }
+.footer__redes a:hover{ color:var(--lima); }
 .footer__nav{ display:flex; flex-direction:column; }
 .footer__h{ margin-bottom:6px; font:700 1rem/1.3 var(--f-alt); color:var(--dorado); }
 .footer__nav a{ padding:8px 0; width:fit-content; }
@@ -362,6 +392,7 @@ body.cart-open, body.menu-open{ overflow:hidden; }
   .dcap__in{ min-height:0; padding-block:32px 56px; }
   .dcap__txt{ max-width:none; }
 
+  .duo__in, .redes__in{ grid-template-columns:1fr; }
   .steps__in, .faq__in, .doc section{ grid-template-columns:1fr; }
   .calma__list{ grid-template-columns:1fr 1fr; }
   .footer__in{ grid-template-columns:1fr 1fr; }
@@ -400,7 +431,11 @@ body.cart-open, body.menu-open{ overflow:hidden; }
   .card__price{ gap:2px 8px; }
   .card__price strong{ font-size:1.6rem; }
   .buy__ctas{ margin-top:14px; gap:10px; }
-  .dcap .buy__ctas .btn, .sheet .buy__ctas .btn, .cta__actions .btn{ width:100%; }
+  .redes__lista{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin-inline:calc(var(--gutter) * -1); padding-inline:var(--gutter); scroll-padding-inline:var(--gutter); }
+  .redes__lista::-webkit-scrollbar{ display:none; }
+  .redes__lista li{ flex:0 0 66%; scroll-snap-align:start; }
+  .redes__ctas .btn{ flex:1 1 40%; padding-inline:.8em; }
+  .duo .buy__ctas .btn, .dcap .buy__ctas .btn, .sheet .buy__ctas .btn, .cta__actions .btn{ width:100%; }
 
   .sheet__in{ grid-template-columns:1fr; }
   .sheet__img{ padding:20px; }

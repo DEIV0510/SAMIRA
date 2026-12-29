@@ -7,13 +7,18 @@
    ------------------------------------------------------------- */
 const CONFIG = {
   whatsapp: "573145093256", // 57 + número, sin +, espacios ni guiones
-  instagram: "https://www.instagram.com/wellnen1/",
+  redes: {
+    instagram: "https://www.instagram.com/wellnen1/",
+    facebook: "https://www.facebook.com/profile.php?id=61585799296604",
+    tiktok: "https://www.tiktok.com/@.wellnen",
+  },
   sitio: "https://wellnen.vercel.app/",
 };
 
 /* Productos: nombre, textos, foto y PRECIOS (en pesos, sin puntos).
    El orden de esta lista es el orden de la repisa de la portada.
-   tipo:    "suplemento" sale en las tarjetas; "cabello" tiene su propia sección en index.html
+   tipo:    "suplemento" sale en las tarjetas; "cabello" y "piel" tienen su propia sección en index.html
+   nuevo:   true muestra la etiqueta «Nuevo» en la repisa
    corto:   nombre para la etiqueta de la repisa
    desc:    descripción para Google (los suplementos usan «para»)
    para:    frase de la tarjeta       detalle: puntos de «Ver detalles»
@@ -41,6 +46,8 @@ const PRODUCTS = [
     ], price:69000, oldPrice:80000 },
   { id:"dcapilar", tipo:"cabello", img:"dcapilar", w:253, name:"Shampoo D'Capilar 500 ml", corto:"Shampoo D'Capilar",
     desc:"Shampoo de 500 ml con cebolla, romero y biotina, sin sal ni parabenos.", price:59900 },
+  { id:"niacinamida", tipo:"piel", img:"duo-niacinamida", w:552, nuevo:true, name:"Dúo de niacinamida Serum 10", corto:"Dúo niacinamida",
+    desc:"Limpiador facial de 110 g y sérum de 30 ml con niacinamida.", price:74900 },
   { id:"resveratrol", tipo:"suplemento", img:"resveratrol", w:436, fondo:"#E4D8EC", name:"Resveratrol 1000 mg", corto:"Resveratrol",
     para:"Con extracto de uva y vino tinto, colágeno y vitamina C.",
     detalle:[
@@ -76,7 +83,7 @@ $("#shelfRow").innerHTML = PRODUCTS.map(p => `
   <li class="shelf__item shelf__item--${p.tipo}">
     <a href="#${p.tipo === "suplemento" ? "p-" + p.id : p.id}">
       <span class="shelf__bottles">${foto(p.img, p.w)}</span>
-      <span class="shelf__tag"><span>${p.corto}</span><strong>${fmt(p.price)}</strong></span>
+      <span class="shelf__tag">${p.nuevo ? '<em class="shelf__nuevo">Nuevo</em>' : ""}<span>${p.corto}</span><strong>${fmt(p.price)}</strong></span>
     </a>
   </li>`).join("");
 
@@ -111,10 +118,10 @@ $$("[data-antes]").forEach(el => el.textContent = fmt(byId[el.dataset.antes].old
 })();
 
 /* -------------------------------------------------------------
-   4) Enlaces de WhatsApp e Instagram
+   4) Enlaces de WhatsApp y redes
    ------------------------------------------------------------- */
 $$("[data-wa]").forEach(a => setWa(a, a.dataset.wa));
-$("#igLink").href = CONFIG.instagram;
+$$("[data-red]").forEach(a => a.href = CONFIG.redes[a.dataset.red]);
 $("#year").textContent = new Date().getFullYear();
 
 /* datos de la tienda para Google: nombre, contacto, productos y precios */
@@ -122,7 +129,7 @@ $("#year").textContent = new Date().getFullYear();
   const s = document.createElement("script"), abs = (r) => CONFIG.sitio + r;
   s.type = "application/ld+json";
   s.textContent = JSON.stringify({ "@context":"https://schema.org", "@graph":[
-    { "@type":"OnlineStore", name:"WellNen", url:CONFIG.sitio, logo:abs("assets/brand/favicon.png"),
+    { "@type":"OnlineStore", name:"WellNen", url:CONFIG.sitio, logo:abs("assets/brand/favicon.png"), sameAs:Object.values(CONFIG.redes),
       contactPoint:{ "@type":"ContactPoint", telephone:"+" + CONFIG.whatsapp, contactType:"customer service", areaServed:"CO", availableLanguage:"es" } },
     ...PRODUCTS.map(p => ({ "@type":"Product", name:p.name, description:p.desc || p.para, image:abs(`${DIR}${p.img}.webp`),
       offers:{ "@type":"Offer", price:p.price, priceCurrency:"COP", url:abs(`#${p.tipo === "suplemento" ? "p-" + p.id : p.id}`) } })),
